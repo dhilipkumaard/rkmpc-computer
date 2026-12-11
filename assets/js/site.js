@@ -73,17 +73,19 @@
     return `<span class="badge ${cls}">${label}</span>`;
   };
 
-  window.driveCard = (d) => `
+  // compact = true shows only the date (used on the home page)
+  window.driveCard = (d, compact) => `
     <article class="card drive-card">
       ${statusBadge(d.status)}
       <h3 style="margin-top:10px">${esc(d.company)}</h3>
       <p class="muted" style="margin:0">${esc(d.role)} · ${esc(d.domain)}</p>
       <dl class="meta">
         <dt>Date</dt><dd>${esc(d.dateLabel)}</dd>
+        ${compact ? "" : `
         <dt>Eligibility</dt><dd>${esc(d.eligibility)}</dd>
         <dt>Mode</dt><dd>${esc(d.mode)}</dd>
         <dt>CTC</dt><dd>${esc(d.ctc)}</dd>
-        <dt>Location</dt><dd>${esc(d.location)}</dd>
+        <dt>Location</dt><dd>${esc(d.location)}</dd>`}
       </dl>
       ${d.note ? `<p class="small muted">${esc(d.note)}</p>` : ""}
       ${d.prepPage ? `<a class="btn btn-primary" href="${d.prepPage}">Preparation guide →</a>` : ""}

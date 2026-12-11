@@ -75,7 +75,7 @@
 
       if (upcoming.length) {
         const d = upcoming[0];
-        box.innerHTML = `<span class="eyebrow">Next drive</span>${driveCard(d)}
+        box.innerHTML = `<span class="eyebrow">Next drive</span>${driveCard(d, true)}
           <div class="countdown" id="cd" aria-label="Countdown to drive"></div>`;
         const target = new Date(d.date + "T09:30:00+05:30");
         const cd = document.getElementById("cd");

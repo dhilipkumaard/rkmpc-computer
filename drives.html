@@ -56,8 +56,8 @@
       const up = drives.filter(d => d.status !== "completed");
       const done = drives.filter(d => d.status === "completed").reverse();
       const empty = (t) => `<div class="card"><p class="muted" style="margin:0">${t}</p></div>`;
-      document.getElementById("upcoming").innerHTML = up.length ? up.map(driveCard).join("") : empty("No upcoming drives right now.");
-      document.getElementById("completed").innerHTML = done.length ? done.map(driveCard).join("") : empty("No drives completed yet — this season's first drive is coming up.");
+      document.getElementById("upcoming").innerHTML = up.length ? up.map(d => driveCard(d)).join("") : empty("No upcoming drives right now.");
+      document.getElementById("completed").innerHTML = done.length ? done.map(d => driveCard(d)).join("") : empty("No drives completed yet — this season's first drive is coming up.");
 
       const placed = window.PLACED || [];
       document.getElementById("placed").innerHTML = placed.length
