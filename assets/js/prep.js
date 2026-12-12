@@ -1,71 +1,88 @@
-/* Renders the preparation guide from PREP + PREP_DEEP */
+/* Renders the preparation modules (MODULES + DIAGRAMS) on prepare.html */
+/* 10-day plan */
+window.PREP_PLAN = [
+  ["Day 1", "Networking basics (Networking Q&A page — sections 1 to 4), ports, TCP vs UDP, Nmap."],
+  ["Day 2", "Networking Q&A sections 5 to 10. Security fundamentals (CIA, MFA). Common attacks."],
+  ["Day 3", "SOC, SIEM, managed SOC, L1/L2/L3. Alerts & logs — learn the Windows Event IDs."],
+  ["Day 4", "Wazuh and custom rules. If possible, install Wazuh in VirtualBox and see real alerts."],
+  ["Day 5", "EDR/XDR, IDS/IPS, firewall/VPN, SOAR, DLP."],
+  ["Day 6", "CVE, CWE, CVSS (decode 3 vectors from nvd.nist.gov), Nessus, vulnerability management."],
+  ["Day 7", "MITRE ATT&CK (15 tactics), threat intelligence, email security & phishing analysis."],
+  ["Day 8", "Incident response, the 3 playbooks — say them aloud. Linux and Windows commands."],
+  ["Day 9", "NOC topics, cloud basics, web security, ethical hacking basics. Mock interview in pairs."],
+  ["Day 10", "Practice quiz, Glossary revision, HR answers, resume print-outs, documents ready. Sleep well."]
+];
+
 (function () {
-  const topics = window.PREP || [];
-  const deep = window.PREP_DEEP || {};
-  const KEY = "rkmpc-prep-done";
+  const mods = window.MODULES || [];
+  const KEY = "rkmpc-prep-done-v2";
   const done = new Set(store.get(KEY, []));
 
-  const qaBlock = (items, cls) => items.map(x => `
+  const qa = (items, cls) => (items || []).map(x => `
     <details class="qa ${cls || ""}">
       <summary>${esc(x.q)}</summary>
       <div class="ans"><p>${esc(x.a)}</p></div>
     </details>`).join("");
 
-  const deepBlock = (t, d) => {
-    if (!d) return "";
-    return `
-      <h4>Understand it</h4>
-      <div class="wwwh">
-        <div><b>What?</b>${esc(d.what)}</div>
-        <div><b>Why?</b>${esc(d.why)}</div>
-        <div><b>Where?</b>${esc(d.where)}</div>
-        <div><b>How?</b>${esc(d.how)}</div>
-      </div>`;
-  };
+  const cases = (items) => (items || []).map(c => `
+    <div class="case">
+      <h5>${esc(c.t)}</h5>
+      <p>${esc(c.x)}</p>
+      <div class="lesson">✅ Lesson: ${esc(c.l)}</div>
+    </div>`).join("");
 
-  const casesBlock = (d) => (d && d.cases && d.cases.length) ? d.cases.map(c => `
-      <div class="case">
-        <h5>${esc(c.title)}</h5>
-        <p>${esc(c.text)}</p>
-        <div class="lesson">Lesson: ${esc(c.lesson)}</div>
-      </div>`).join("") : `<p class="muted">—</p>`;
-
-  const html = topics.map((t, i) => {
-    const d = deep[t.id];
+  const card = (m, i) => {
     const n = String(i + 1).padStart(2, "0");
-    const tabs = [
-      ["notes", "Key notes"],
-      ["cases", `Real-world cases${d && d.cases ? ` (${d.cases.length})` : ""}`],
-      ["think", `Think like an analyst${d && d.think ? ` (${d.think.length})` : ""}`],
-      ["qa", `Interview Q&A (${t.qa.length})`]
-    ];
+    const tabs = [["notes", "📝 Key points"]];
+    if (m.cases && m.cases.length) tabs.push(["cases", `🌍 Real cases (${m.cases.length})`]);
+    if (m.think && m.think.length) tabs.push(["think", `🧠 Think like an analyst (${m.think.length})`]);
+    tabs.push(["qa", `🎤 Interview Q&A (${m.qa.length})`]);
+    const pts = (m.points && m.points.length) ? `<ul class="pts">${m.points.map(p => `<li>${p}</li>`).join("")}</ul>` : "";
     return `
-    <section class="topic" id="${t.id}" data-search="${esc((t.title + " " + t.summary).toLowerCase())}">
+    <section class="topic" id="${m.id}" data-search="${esc((m.title + " " + m.simple).toLowerCase())}">
       <div class="topic-head">
-        <div>
-          <span class="topic-num">${n}</span>
-          <span class="tag ${t.group === "extra" ? "extra" : ""}">${t.group === "extra" ? "Also prepare" : "Pre-placement topic"}</span>
-          <h3>${esc(t.title)}</h3>
+        <div class="topic-title">
+          <span class="topic-icon" aria-hidden="true">${m.icon}</span>
+          <div>
+            <span class="topic-num">${n}</span>
+            <span class="tag ${m.group === "more" ? "extra" : ""}">${m.group === "more" ? "Extra module" : "Pre-placement topic"}</span>
+            <h3>${esc(m.title)}</h3>
+          </div>
         </div>
-        <label class="check${done.has(t.id) ? " on" : ""}">
-          <input type="checkbox" data-id="${t.id}" ${done.has(t.id) ? "checked" : ""}> Done
+        <label class="check${done.has(m.id) ? " on" : ""}">
+          <input type="checkbox" data-id="${m.id}" ${done.has(m.id) ? "checked" : ""}> Done
         </label>
       </div>
-      <p class="summary">${t.summary}</p>
-      ${deepBlock(t, d)}
+
+      <div class="simple"><b>In simple words:</b> ${m.simple}</div>
+      <div class="story"><span class="story-icon" aria-hidden="true">💡</span><div><b>Everyday example</b><br>${m.story}</div></div>
+
+      <div class="wwwh">
+        <div><b>❓ What is it?</b>${m.what}</div>
+        <div><b>🎯 Why is it needed?</b>${m.why}</div>
+        <div><b>📍 Where is it used?</b>${m.where}</div>
+        <div><b>⚙️ How does it work?</b>${m.how}</div>
+      </div>
+
+      ${m.diagram ? DIAGRAMS.render(m.diagram) : ""}
+
       <div class="tabs" role="tablist">
         ${tabs.map(([k, l], j) => `<button role="tab" data-tab="${k}" aria-selected="${j === 0}">${l}</button>`).join("")}
       </div>
-      <div class="tabpanel" data-panel="notes">${t.body}</div>
-      <div class="tabpanel" data-panel="cases" hidden>${casesBlock(d)}</div>
+      <div class="tabpanel" data-panel="notes">${pts}${m.extra || ""}</div>
+      <div class="tabpanel" data-panel="cases" hidden>${cases(m.cases)}</div>
       <div class="tabpanel" data-panel="think" hidden>
-        <p class="small muted">Try answering each scenario yourself before opening the reasoning.</p>
-        ${d && d.think ? qaBlock(d.think, "think") : ""}
+        <p class="small muted">Try to answer each situation yourself first. Then open it to check your thinking.</p>
+        ${qa(m.think, "think")}
       </div>
-      <div class="tabpanel" data-panel="qa" hidden>${qaBlock(t.qa)}</div>
+      <div class="tabpanel" data-panel="qa" hidden>
+        <p class="small muted">Read the question, answer aloud, then open the model answer.</p>
+        ${qa(m.qa)}
+      </div>
     </section>`;
-  }).join("");
-  document.getElementById("topics").innerHTML = html;
+  };
+
+  document.getElementById("topics").innerHTML = mods.map(card).join("");
 
   // Tabs
   document.querySelectorAll(".topic .tabs").forEach(bar => {
@@ -78,16 +95,15 @@
     });
   });
 
-  // TOC
-  const tocItem = (t) => `<a href="#${t.id}" data-id="${t.id}" class="${done.has(t.id) ? "done" : ""}"><span class="dot"></span>${esc(t.title)}</a>`;
-  document.getElementById("toc-core").innerHTML = topics.filter(t => t.group === "core").map(tocItem).join("");
-  document.getElementById("toc-extra").innerHTML = topics.filter(t => t.group === "extra").map(tocItem).join("");
+  // Table of contents
+  const tocItem = (m) => `<a href="#${m.id}" data-id="${m.id}" class="${done.has(m.id) ? "done" : ""}"><span class="dot"></span><span class="ti">${m.icon}</span>${esc(m.title)}</a>`;
+  document.getElementById("toc-core").innerHTML = mods.filter(m => m.group === "talk").map(tocItem).join("");
+  document.getElementById("toc-extra").innerHTML = mods.filter(m => m.group === "more").map(tocItem).join("");
 
-  // Progress
   const updateProgress = () => {
-    const n = topics.filter(t => done.has(t.id)).length;
-    document.getElementById("prog-label").textContent = `${n} of ${topics.length} topics done`;
-    document.getElementById("prog-bar").style.width = (topics.length ? (n / topics.length) * 100 : 0) + "%";
+    const n = mods.filter(m => done.has(m.id)).length;
+    document.getElementById("prog-label").textContent = `${n} of ${mods.length} modules done`;
+    document.getElementById("prog-bar").style.width = (mods.length ? (n / mods.length) * 100 : 0) + "%";
   };
   updateProgress();
 
@@ -102,22 +118,19 @@
     updateProgress();
   });
 
-  // Search filter
   document.getElementById("filter").addEventListener("input", e => {
     const q = e.target.value.trim().toLowerCase();
     document.querySelectorAll(".topic[data-search]").forEach(sec => {
-      const match = !q || sec.dataset.search.includes(q) || sec.textContent.toLowerCase().includes(q);
+      const match = !q || sec.textContent.toLowerCase().includes(q);
       sec.style.display = match ? "" : "none";
       const link = document.querySelector(`.toc a[data-id="${sec.id}"]`);
       if (link) link.style.display = match ? "" : "none";
     });
   });
 
-  // Plan
-  document.getElementById("plan-list").innerHTML = (window.PREP_PLAN || [])
-    .map(([d, t]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("");
+  const plan = document.getElementById("plan-list");
+  if (plan) plan.innerHTML = (window.PREP_PLAN || []).map(([d, t]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("");
 
-  // Print: show every tab and open every answer
   window.addEventListener("beforeprint", () => {
     document.querySelectorAll(".tabpanel").forEach(p => { p.dataset.wasHidden = p.hidden ? "1" : ""; p.hidden = false; });
     document.querySelectorAll("details").forEach(d => { d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; });
@@ -127,3 +140,4 @@
     document.querySelectorAll("details").forEach(d => { d.open = d.dataset.wasOpen === "1"; });
   });
 })();
+

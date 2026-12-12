@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary — Networking, Cybersecurity &amp; Ethical Hacking · Placement Cell</title>
+  <meta name="description" content="Important terminology in networking, cybersecurity and ethical hacking, explained in simple English.">
+  <link rel="icon" href="assets/img/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="glossary">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Quick revision</span>
+      <h1>Glossary of important terms</h1>
+      <p class="lead">Networking, cybersecurity and ethical hacking words — each in one simple line. Revise these the night before the interview.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:20px">
+    <div class="wrap">
+      <div class="toolbar"><input id="q" type="search" placeholder="Search a term… e.g. VLAN, IOC, payload" aria-label="Search terms"><span class="muted small" id="count"></span></div>
+      <div class="chips" id="cats">
+        <button data-c="all" aria-pressed="true">All</button>
+        <button data-c="N" aria-pressed="false">🌐 Networking</button>
+        <button data-c="C" aria-pressed="false">🛡️ Cybersecurity</button>
+        <button data-c="E" aria-pressed="false">🎩 Ethical Hacking</button>
+      </div>
+      <div class="gloss" id="list"></div>
+    </div>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/facts.js"></script>
+  <script src="assets/js/glossary.js"></script>
+  <script>
+  (function () {
+    const NAMES = { N: "Networking", C: "Cybersecurity", E: "Ethical Hacking" };
+    const CLS = { N: "Networking", C: "Cybersecurity", E: "Ethical" };
+    const G = window.GLOSSARY.slice().sort((a, b) => a[0].localeCompare(b[0], "en", { sensitivity: "base" }));
+    let cat = "all", q = "";
+    const list = document.getElementById("list"), count = document.getElementById("count");
+    function draw() {
+      const items = G.filter(g => (cat === "all" || g[1] === cat) && (!q || (g[0] + " " + g[2] + " " + (g[3] || "")).toLowerCase().includes(q)));
+      let html = "", last = "";
+      items.forEach(g => {
+        const L = g[0][0].toUpperCase();
+        if (!q && L !== last) { html += `<div class="letter">${/[A-Z]/.test(L) ? L : "#"}</div>`; last = L; }
+        html += `<article class="term"><h3>${esc(g[0])} <span class="cat cat-${CLS[g[1]]}">${NAMES[g[1]]}</span></h3><p>${esc(g[2])}</p>${g[3] ? `<div class="eg">💡 ${esc(g[3])}</div>` : ""}</article>`;
+      });
+      list.innerHTML = html || `<p class="muted">No terms found.</p>`;
+      count.textContent = `${items.length} terms`;
+    }
+    document.getElementById("cats").addEventListener("click", e => {
+      const b = e.target.closest("button[data-c]"); if (!b) return;
+      cat = b.dataset.c;
+      document.querySelectorAll("#cats button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    });
+    document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); draw(); });
+    draw();
+  })();
+  </script>
+</body>
+</html>

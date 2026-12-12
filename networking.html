@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Networking Interview Q&amp;A · Computer Engineering Placement Cell</title>
+  <meta name="description" content="Networking fundamentals interview questions and simple answers with examples, for diploma students preparing for SOC and NOC roles.">
+  <link rel="icon" href="assets/img/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="networking">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Asked in almost every SOC / NOC interview</span>
+      <h1>Networking Fundamentals — Interview Q&amp;A</h1>
+      <p class="lead">Simple answers you can say in an interview, each with an everyday example. Read the question, answer aloud, then open to check.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="open-all">Open all answers</button>
+        <button class="btn btn-ghost" id="close-all">Close all</button>
+        <button class="btn btn-ghost" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:20px">
+    <div class="wrap" style="max-width:900px">
+      <div class="toolbar"><input id="q" type="search" placeholder="Search e.g. DHCP, subnet, VLAN, ping…" aria-label="Search questions"><span class="muted small" id="count"></span></div>
+      <div class="chips" id="jump"></div>
+      <div id="sections"></div>
+    </div>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/facts.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/net-qa.js"></script>
+  <script>
+  (function () {
+    const S = window.NET_QA;
+    const subnetTable = `
+      <div class="table-wrap"><table>
+        <thead><tr><th>CIDR</th><th>Subnet mask</th><th>Total addresses</th><th>Usable hosts</th><th>Typical use</th></tr></thead>
+        <tbody>
+          <tr><td>/8</td><td>255.0.0.0</td><td>16,777,216</td><td>16,777,214</td><td>very large networks (10.0.0.0/8)</td></tr>
+          <tr><td>/16</td><td>255.255.0.0</td><td>65,536</td><td>65,534</td><td>a big campus</td></tr>
+          <tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td><td>one office / lab — most common</td></tr>
+          <tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td><td>half a /24</td></tr>
+          <tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td><td>a department</td></tr>
+          <tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td><td>small team</td></tr>
+          <tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td><td>servers / DMZ</td></tr>
+          <tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td><td>small public IP block</td></tr>
+          <tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td><td>router-to-router link</td></tr>
+        </tbody></table></div>
+      <div class="callout tip" style="margin-top:12px"><b>Quick trick:</b> usable hosts = 2<sup>(32 − prefix)</sup> − 2. Example /27 → 2<sup>5</sup> − 2 = 30.<br>
+      <b>Worked example:</b> 192.168.10.70/26 → block size 64 → blocks start at 0, 64, 128, 192 → network <b>192.168.10.64</b>, broadcast <b>192.168.10.127</b>, usable <b>.65 to .126</b>.</div>`;
+
+    document.getElementById("jump").innerHTML = S.map(s => `<button onclick="document.getElementById('${s.id}').scrollIntoView({behavior:'smooth'})">${s.icon} ${esc(s.title.replace(/^\d+\.\s*/, ""))}</button>`).join("");
+
+    document.getElementById("sections").innerHTML = S.map(s => `
+      <section class="qsec" id="${s.id}">
+        <h2><span aria-hidden="true">${s.icon}</span>${esc(s.title)}</h2>
+        ${s.diagram ? DIAGRAMS.render(s.diagram) : ""}
+        ${s.id === "services" ? DIAGRAMS.render("dhcp") : ""}
+        ${s.table ? subnetTable : ""}
+        ${s.items.map(x => `
+          <details class="qa">
+            <summary>${esc(x.q)}</summary>
+            <div class="ans"><p>${esc(x.a)}</p>${x.eg ? `<div class="eg">💡 ${esc(x.eg)}</div>` : ""}</div>
+          </details>`).join("")}
+      </section>`).join("");
+
+    const total = S.reduce((n, s) => n + s.items.length, 0);
+    const count = document.getElementById("count");
+    count.textContent = `${total} questions`;
+
+    document.getElementById("q").addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase(); let shown = 0;
+      document.querySelectorAll(".qsec").forEach(sec => {
+        let any = false;
+        sec.querySelectorAll("details.qa").forEach(d => {
+          const m = !q || d.textContent.toLowerCase().includes(q);
+          d.style.display = m ? "" : "none"; if (m) { any = true; shown++; }
+          if (q && m) d.open = true;
+        });
+        sec.style.display = (any || (!q)) ? "" : "none";
+      });
+      count.textContent = q ? `${shown} found` : `${total} questions`;
+    });
+    document.getElementById("open-all").onclick = () => document.querySelectorAll("details.qa").forEach(d => d.open = true);
+    document.getElementById("close-all").onclick = () => document.querySelectorAll("details.qa").forEach(d => d.open = false);
+    window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+  })();
+  </script>
+</body>
+</html>

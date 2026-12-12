@@ -36,6 +36,22 @@
   <section class="block">
     <div class="wrap">
       <div class="section-head">
+        <span class="eyebrow">Learn</span>
+        <h2>Prepare in simple English</h2>
+      </div>
+      <div class="grid grid-4">
+        <a class="card learn" href="prepare.html"><span class="big">📚</span><h3>Preparation guide</h3><p class="small muted">33 modules with everyday examples, diagrams, real cases and interview answers.</p></a>
+        <a class="card learn" href="networking.html"><span class="big">🌐</span><h3>Networking Q&amp;A</h3><p class="small muted">80+ networking interview questions with simple answers and a subnetting table.</p></a>
+        <a class="card learn" href="glossary.html"><span class="big">📖</span><h3>Glossary</h3><p class="small muted">200+ terms in networking, cybersecurity and ethical hacking — one line each.</p></a>
+        <a class="card learn" href="quiz.html"><span class="big">✅</span><h3>Practice quiz</h3><p class="small muted">Check yourself with shuffled questions and explanations.</p></a>
+      </div>
+      <div class="fact-strip" id="fact-strip" role="button" tabindex="0" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
         <span class="eyebrow">How it works</span>
         <h2>From pre-placement talk to offer letter</h2>
       </div>
@@ -64,6 +80,7 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/facts.js"></script>
   <script>
     (function () {
       const drives = window.DRIVES || [];
@@ -90,6 +107,14 @@
         tick(); setInterval(tick, 30000);
       } else {
         box.innerHTML = `<div class="card"><h3>No upcoming drives</h3><p class="muted">New drives will be announced here.</p></div>`;
+      }
+
+      const fs = document.getElementById("fact-strip");
+      if (fs && window.currentFact) {
+        const f = currentFact();
+        fs.innerHTML = `<span class="big" aria-hidden="true">${f.icon}</span><div><span class="eyebrow" style="margin:0">⚡ Cyber fact of the hour · ${f.type === "Tip" ? "Stay safe" : f.type}</span><b>${esc(f.title)}</b> — <span class="muted">${esc(f.text)}</span></div>`;
+        fs.addEventListener("click", showFact);
+        fs.addEventListener("keydown", e => { if (e.key === "Enter") showFact(); });
       }
 
       const placed = window.PLACED || [];

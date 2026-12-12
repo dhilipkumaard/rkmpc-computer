@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SOC &amp; NOC Analyst Preparation Guide · Computer Engineering Placement Cell</title>
-  <meta name="description" content="Interview preparation guide for the SOC & NOC Analyst drive — topics, real-world cases, analyst scenarios and model answers.">
+  <title>SOC &amp; NOC Analyst Preparation · Computer Engineering Placement Cell</title>
+  <meta name="description" content="Easy-English interview preparation for the SOC & NOC Analyst drive — 33 modules with everyday examples, diagrams, real cases and interview answers.">
   <link rel="icon" href="assets/img/emblem.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
@@ -15,40 +15,46 @@
   <section class="hero">
     <div class="wrap">
       <span class="eyebrow">Finstein Advizory Services · SOC &amp; NOC Analyst · 21 Dec 2026</span>
-      <h1>SOC &amp; NOC Analyst — Interview Preparation</h1>
-      <p class="lead">The 18 topics from the pre-placement talk, plus the extra areas interviewers usually cover. Each topic explains <b>what</b> it is, <b>why</b> it matters, <b>where</b> it's used and <b>how</b> it works, with real-world cases, analyst scenarios to think through, and likely interview questions.</p>
+      <h1>SOC &amp; NOC Analyst — Easy Preparation Guide</h1>
+      <p class="lead">33 modules in simple English. Each one has a <b>one-line meaning</b>, an <b>everyday Indian example</b>, <b>What · Why · Where · How</b>, a <b>diagram</b> where it helps, <b>real cases</b>, <b>practice situations</b> and <b>interview answers</b> you can say aloud.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#plan">10-day plan</a>
-        <a class="btn btn-ghost" href="quiz.html">Take the practice quiz</a>
-        <button class="btn btn-ghost" onclick="window.print()">Print / save as PDF</button>
+        <a class="btn btn-ghost" href="networking.html">Networking Q&amp;A</a>
+        <a class="btn btn-ghost" href="glossary.html">Glossary</a>
+        <a class="btn btn-ghost" href="quiz.html">Practice quiz</a>
+        <button class="btn btn-ghost" onclick="window.print()">Print / PDF</button>
       </div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap prep-layout">
-      <aside class="toc" aria-label="Topics">
-        <div class="small"><b id="prog-label">0 of 0 topics done</b></div>
+      <aside class="toc" aria-label="Modules">
+        <div class="small"><b id="prog-label">0 of 0 modules done</b></div>
         <div class="progress"><i id="prog-bar"></i></div>
-        <input class="filter" id="filter" type="search" placeholder="Search topics…" aria-label="Search topics">
+        <input class="filter" id="filter" type="search" placeholder="Search e.g. port, Wazuh, 4625…" aria-label="Search modules">
         <h4>From pre-placement talk</h4>
         <div id="toc-core"></div>
-        <h4>Also prepare</h4>
+        <h4>Extra modules</h4>
         <div id="toc-extra"></div>
         <h4>Plan</h4>
-        <a href="#plan"><span class="dot"></span>10-day study plan</a>
+        <a href="#plan"><span class="dot"></span><span class="ti">🗓️</span>10-day study plan</a>
       </aside>
 
       <div>
-        <div class="callout tip"><b>How to use this page:</b> read a topic's four questions first, then the real-world cases. Try to answer the <i>Think like an analyst</i> scenarios yourself <i>before</i> opening the reasoning. Finish by saying the interview answers aloud, then tick “Done”. Your progress is saved in this browser.</div>
+        <div class="howto">
+          <div><span>1</span>Read <b>In simple words</b> and the <b>example</b>.</div>
+          <div><span>2</span>Read <b>What · Why · Where · How</b> and the diagram.</div>
+          <div><span>3</span>Try <b>Think like an analyst</b> before opening.</div>
+          <div><span>4</span>Say the <b>interview answers aloud</b>. Tick <b>Done</b>.</div>
+        </div>
         <div id="topics"></div>
 
         <section id="plan" class="topic">
-          <span class="topic-num">PLAN</span>
-          <h3>10-day study plan</h3>
-          <p class="summary">From the pre-placement talk to drive day. Two to three focused hours a day is enough if you're consistent.</p>
+          <div class="topic-title"><span class="topic-icon">🗓️</span><div><span class="topic-num">PLAN</span><h3>10-day study plan</h3></div></div>
+          <p class="summary">From now to drive day. Two to three focused hours a day is enough if you are regular.</p>
           <ul class="plan" id="plan-list"></ul>
-          <div class="callout warn" style="margin-top:14px"><b>Drive day:</b> printed resume (3 copies), ID card, mark sheets with photocopies, passport photos, pen. Formal dress. Report early. Be honest about what you know.</div>
+          <div class="callout warn" style="margin-top:14px"><b>Drive day:</b> 3 printed resumes, college ID, mark sheets + photocopies, passport photos, pen. Formal dress. Reach early. Be honest about what you know.</div>
         </section>
       </div>
     </div>
@@ -56,8 +62,10 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/site.js"></script>
-  <script src="assets/js/prep-content.js"></script>
-  <script src="assets/js/prep-deep.js"></script>
+  <script src="assets/js/facts.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/modules-talk.js"></script>
+  <script src="assets/js/modules-more.js"></script>
   <script src="assets/js/prep.js"></script>
 </body>
 </html>

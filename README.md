@@ -6,16 +6,26 @@ A static website (plain HTML, CSS and JavaScript, no build step) for the departm
 ## Pages
 | File | Purpose |
 |---|---|
-| `index.html` | Home – next drive with countdown, stats, process, student checklist |
-| `drives.html` | All drives (upcoming / completed) and the list of placed students |
-| `prepare.html` | SOC & NOC Analyst preparation guide – 25 topics, each with What/Why/Where/How, real-world cases, analyst scenarios and interview Q&A; progress tracker; 10-day plan; print to PDF |
+| `index.html` | Home – next drive with countdown, stats, learning links, cyber fact of the hour |
+| `drives.html` | All drives (upcoming / completed) and placed students |
+| `prepare.html` | 33 easy-English modules (18 pre-placement topics + 15 extra), each with a one-line meaning, an everyday Indian example, What/Why/Where/How, diagram, real cases, analyst scenarios and interview Q&A; progress tracker; 10-day plan; print to PDF |
+| `networking.html` | Networking fundamentals interview Q&A (80+ questions) with diagrams and a subnetting table |
+| `glossary.html` | 200+ terms – networking, cybersecurity, ethical hacking – with search and filters |
 | `quiz.html` | Shuffled practice quiz with explanations |
 
+Every page shows a **"Cyber fact of the hour"** pop-up (60 facts on attacks, scams, tools, India, careers). It opens once per hour automatically and anytime from the floating button.
+
 ## Updating content
-- **New drive / results / placed students:** edit `assets/js/data.js` (`DRIVES` and `PLACED`).
-- **Preparation topics & interview Q&A:** `assets/js/prep-content.js`.
-- **What/Why/Where/How, real-world cases, analyst scenarios:** `assets/js/prep-deep.js` (keyed by topic `id`).
-- **Quiz questions:** the `QUIZ` array in `quiz.html`.
+| What | File |
+|---|---|
+| Drives, results, placed students | `assets/js/data.js` |
+| Pre-placement topic modules | `assets/js/modules-talk.js` |
+| Extra modules | `assets/js/modules-more.js` |
+| Diagrams | `assets/js/diagrams.js` |
+| Networking Q&A | `assets/js/net-qa.js` |
+| Glossary | `assets/js/glossary.js` |
+| Hourly facts | `assets/js/facts.js` |
+| Quiz | `QUIZ` array in `quiz.html` |
 
 Commit and push — Vercel redeploys automatically.
 

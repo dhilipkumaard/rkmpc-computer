@@ -7,7 +7,9 @@
     ["index.html", "Home", "home"],
     ["drives.html", "Drives", "drives"],
     ["prepare.html", "Prepare", "prepare"],
-    ["quiz.html", "Practice Quiz", "quiz"]
+    ["networking.html", "Networking Q&A", "networking"],
+    ["glossary.html", "Glossary", "glossary"],
+    ["quiz.html", "Quiz", "quiz"]
   ];
 
   const header = document.createElement("header");

@@ -15,7 +15,7 @@
     <div class="wrap">
       <span class="eyebrow">Self-check</span>
       <h1>SOC &amp; NOC practice quiz</h1>
-      <p class="lead">Concept and scenario questions covering the preparation topics. Each answer shows an explanation. Questions are shuffled every time.</p>
+      <p class="lead">46 concept and scenario questions covering the preparation modules. Each answer shows an explanation. Questions are shuffled every time.</p>
     </div>
   </section>
 
@@ -28,6 +28,7 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/facts.js"></script>
   <script>
   const QUIZ = [
     { q: "Which identifies one specific vulnerability in one product?", o: ["CWE", "CVE", "CVSS", "CAPEC"], a: 1, why: "CVE IDs (e.g. CVE-2021-44228) identify specific vulnerabilities. CWE is the weakness category; CVSS is the severity score." },
@@ -67,7 +68,15 @@
     { q: "In ITIL, finding the root cause of recurring outages is called:", o: ["Incident management", "Problem management", "Change management", "Release management"], a: 1, why: "Incident = restore service fast; Problem = find and fix the root cause." },
     { q: "Base64-encoding passwords is:", o: ["Secure encryption", "Secure hashing", "Not security — anyone can decode it", "Compliant with ISO 27001"], a: 2, why: "Encoding is reversible without any key." },
     { q: "Under CERT-In's 2022 directions, specified cyber incidents must be reported within:", o: ["6 hours", "24 hours", "72 hours", "7 days"], a: 0, why: "CERT-In requires reporting within 6 hours of noticing the incident." },
-    { q: "A user can ping 8.8.8.8 but cannot open google.com. The most likely cause is:", o: ["Faulty cable", "DNS problem", "No IP address", "ISP link down"], a: 1, why: "IP connectivity works, so name resolution is the likely issue." }
+    { q: "A user can ping 8.8.8.8 but cannot open google.com. The most likely cause is:", o: ["Faulty cable", "DNS problem", "No IP address", "ISP link down"], a: 1, why: "IP connectivity works, so name resolution is the likely issue." },
+    { q: "Since ATT&CK v19 (April 2026), how many tactics are in the Enterprise matrix?", o: ["12", "14", "15", "18"], a: 2, why: "Defense Evasion was split into Stealth and Defense Impairment, making 15 tactics." },
+    { q: "Which port does ping use?", o: ["TCP 7", "UDP 53", "TCP 443", "None — ping uses ICMP"], a: 3, why: "Ping uses ICMP, a Network-layer protocol with no port numbers." },
+    { q: "What is #1 in the OWASP Top 10:2025?", o: ["Injection", "Broken Access Control", "Cryptographic Failures", "XSS"], a: 1, why: "Broken Access Control stayed at #1 in the 2025 edition." },
+    { q: "A WhatsApp message asks you to install 'Electricity-bill.apk'. This is most likely:", o: ["A genuine bill", "A malicious app (scam)", "A software update", "A government notice"], a: 1, why: "APK files sent in chats are a common Indian scam to steal OTPs and bank access. Install apps only from the Play Store." },
+    { q: "Which is encoding, not encryption?", o: ["AES", "RSA", "Base64", "TLS"], a: 2, why: "Base64 only changes the format — anyone can decode it without a key." },
+    { q: "In AWS, who must make sure a storage bucket is not public?", o: ["AWS", "The customer", "The ISP", "CERT-In"], a: 1, why: "Shared responsibility: the provider secures the cloud; the customer secures its own configuration and data." },
+    { q: "Which DHCP step comes first?", o: ["Offer", "Request", "Discover", "Acknowledge"], a: 2, why: "DORA: Discover, Offer, Request, Acknowledge." },
+    { q: "Testing a college network 'just for practice' without written permission is:", o: ["Fine if no damage", "Ethical hacking", "Illegal under the IT Act", "Allowed for students"], a: 2, why: "Unauthorised access is an offence in India. Ethical hacking always needs written permission." }
   ];
 
   (function () {

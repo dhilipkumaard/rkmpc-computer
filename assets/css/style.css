@@ -259,3 +259,97 @@ details.think summary::before { content: "🧠 "; }
 .tabs button[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
 .tabpanel[hidden] { display: none; }
 .prep-layout > * { min-width: 0; }
+
+/* ── v2: easy-English modules ── */
+.topic-title { display: flex; gap: 14px; align-items: flex-start; }
+.topic-icon { font-size: 2rem; line-height: 1; width: 52px; height: 52px; display: grid; place-items: center; background: var(--saffron-soft); border-radius: 12px; flex: none; }
+.ti { width: 20px; text-align: center; flex: none; }
+.simple { background: var(--navy); color: #fff; border-radius: 10px; padding: 14px 16px; font-size: 1.05rem; margin: 6px 0 12px; line-height: 1.55; }
+.simple b { color: #ffd2b3; }
+.story { display: flex; gap: 12px; background: #fff8ec; border: 1px solid #f1dcb5; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; font-size: .98rem; }
+.story-icon { font-size: 1.5rem; line-height: 1; }
+.pts li { margin-bottom: .45em; }
+.diagram-wrap { margin: 14px 0 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 6px; }
+.diagram { width: 100%; height: auto; display: block; font-family: var(--font); }
+.diagram-wrap figcaption { font-size: .82rem; color: var(--ink-3); text-align: center; padding: 6px 0 2px; }
+ol.cols2 { columns: 2; column-gap: 28px; padding-left: 1.4em; }
+@media (max-width: 640px) { ol.cols2 { columns: 1; } }
+.howto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+@media (max-width: 860px) { .howto { grid-template-columns: repeat(2, 1fr); } }
+.howto div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: .9rem; }
+.howto span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--saffron); color: #fff; font-weight: 700; font-size: .78rem; margin-right: 6px; }
+.topic table td:first-child { white-space: nowrap; }
+
+/* Chips (glossary / Q&A filters) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+.chips button { font: inherit; font-size: .88rem; font-weight: 600; border: 1px solid var(--line); background: #fff; padding: 7px 14px; border-radius: 99px; cursor: pointer; color: var(--ink-2); }
+.chips button[aria-pressed="true"] { background: var(--saffron); border-color: var(--saffron); color: #fff; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: sticky; top: 68px; z-index: 6; background: var(--paper); padding: 12px 0 4px; }
+.toolbar input { flex: 1; min-width: 220px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+
+/* Glossary */
+.gloss { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 760px) { .gloss { grid-template-columns: 1fr; } }
+.term { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.term h3 { font-size: 1.02rem; margin: 0 0 4px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.term p { margin: 0; font-size: .94rem; color: var(--ink-2); }
+.term .eg { margin-top: 6px; font-size: .88rem; color: var(--green); }
+.cat { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.cat-Networking { background: var(--navy-soft); color: var(--navy); }
+.cat-Cybersecurity { background: var(--saffron-soft); color: var(--saffron); }
+.cat-Ethical { background: var(--green-soft); color: var(--green); }
+.letter { grid-column: 1 / -1; font-family: var(--serif); font-size: 1.4rem; color: var(--saffron); border-bottom: 1px solid var(--line); padding: 10px 0 4px; margin-top: 8px; }
+
+/* Networking Q&A */
+.qsec { margin-bottom: 26px; }
+.qsec h2 { display: flex; gap: 10px; align-items: center; font-size: 1.35rem; }
+.qsec h2 span { font-size: 1.5rem; }
+details.qa .ans .eg { background: var(--green-soft); border-radius: 6px; padding: 8px 10px; color: var(--ink); margin-top: 6px; font-size: .92rem; }
+
+/* Fact of the hour */
+.fact-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; background: var(--navy); color: #fff; border: none; border-radius: 99px; padding: 12px 18px; font: inherit; font-weight: 650; box-shadow: 0 8px 24px rgba(20,25,45,.25); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.fact-fab:hover { background: var(--saffron); }
+.fact-fab .pulse { width: 9px; height: 9px; border-radius: 50%; background: #ffb37a; box-shadow: 0 0 0 0 rgba(255,179,122,.7); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,179,122,.7);} 70% { box-shadow: 0 0 0 10px rgba(255,179,122,0);} 100% { box-shadow: 0 0 0 0 rgba(255,179,122,0);} }
+.modal-bg { position: fixed; inset: 0; background: rgba(15,18,30,.55); z-index: 100; display: none; align-items: center; justify-content: center; padding: 18px; }
+.modal-bg.open { display: flex; }
+.modal { background: #fff; border-radius: 16px; max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; box-shadow: 0 20px 60px rgba(0,0,0,.3); animation: pop .25s ease-out; }
+@keyframes pop { from { transform: translateY(12px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-top { padding: 18px 20px 14px; color: #fff; border-radius: 16px 16px 0 0; display: flex; gap: 14px; align-items: center; }
+.modal-top .big { font-size: 2.4rem; line-height: 1; }
+.modal-top small { display: block; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; font-weight: 700; opacity: .9; }
+.modal-top h3 { margin: 2px 0 0; font-size: 1.25rem; font-family: var(--serif); }
+.modal-body { padding: 18px 20px 6px; font-size: 1rem; }
+.modal-body .tip { background: var(--green-soft); border-radius: 8px; padding: 10px 12px; font-size: .95rem; margin-top: 10px; }
+.modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 20px 18px; flex-wrap: wrap; }
+.modal-foot .muted { font-size: .82rem; }
+.t-Attack { background: linear-gradient(135deg, #b42318, #d9622b); }
+.t-Scam { background: linear-gradient(135deg, #9a3412, #c8581a); }
+.t-Fact { background: linear-gradient(135deg, #1f2d4d, #36508a); }
+.t-Tip { background: linear-gradient(135deg, #2f7a4d, #3f9a64); }
+.t-India { background: linear-gradient(135deg, #c8581a, #2f7a4d); }
+.t-Tool { background: linear-gradient(135deg, #3b3f8f, #5a5fc7); }
+.t-Career { background: linear-gradient(135deg, #7a4b00, #b7791f); }
+.fact-strip { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); cursor: pointer; }
+.fact-strip .big { font-size: 2rem; }
+@media print { .fact-fab, .modal-bg { display: none !important; } }
+.card.learn { text-decoration: none; color: var(--ink); transition: transform .15s, border-color .15s; }
+.card.learn:hover { transform: translateY(-2px); border-color: var(--saffron); color: var(--ink); }
+.card.learn .big { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+@media (max-width: 1000px) { .nav a { padding: 8px 8px; font-size: .88rem; } }
+@media (max-width: 900px) { .nav-toggle { display: block; } .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 20px 16px; } .nav.open { display: flex; } }
+
+/* Mobile readability */
+.diagram-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 700px) {
+  .diagram { min-width: 640px; }
+  .diagram-wrap figcaption::after { content: "  ← swipe to see full diagram →"; color: var(--saffron); }
+  .topic { padding: 16px; }
+  .table-wrap table { min-width: 520px; }
+  .fact-fab { padding: 10px 14px; font-size: .85rem; right: 12px; bottom: 12px; }
+  .fact-fab .lbl { display: none; }
+  .simple { font-size: 1rem; }
+  .brand span { display: none; }
+}
+.fact-fab .lbl-s { display: none; }
+@media (max-width: 700px) { .fact-fab .lbl-s { display: inline; } }
