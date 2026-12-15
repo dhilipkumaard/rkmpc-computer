@@ -54,6 +54,7 @@
             ${P.map(([h, l, k]) => `<a href="${root}${h}"${cur(k)}>${l}</a>`).join("")}
           </div>
         </div>
+        <a href="${root}fablab/"${cur("fablab")}>Fab Lab <span class="soon-badge">Soon</span></a>
       </nav>
     </div>`;
   document.body.prepend(header);

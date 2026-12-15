@@ -388,3 +388,7 @@ html { scroll-padding-top: 130px; }
   .news li { flex-direction: column; gap: 2px; }
 }
 @media (max-width: 900px) { .nav { align-items: stretch; } .nav > a, .dd-top { justify-content: flex-start; } .dd { width: 100%; } }
+
+/* Fab Lab */
+.soon-badge { display: inline-block; font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--saffron-soft); color: var(--saffron); border-radius: 99px; padding: 2px 7px; margin-left: 4px; vertical-align: middle; }
+.lab-card .big { font-size: 2rem; display: block; margin-bottom: 8px; }
