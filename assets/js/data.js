@@ -11,7 +11,8 @@ window.SITE = {
   college: "Ramakrishna Mission Polytechnic College",
   parent: "A unit of Ramakrishna Mission Students' Home, Chennai",
   academicYear: "2026–27",
-  placementBatch: "2027",          // batch currently being placed (shown in the Placements menu)
+  placementBatch: "2027",                          // batch currently being placed (shown in the Placements menu)
+  placementStart: "First week of January 2027",   // shown when a drive has no fixed date yet
   placementEmail: "polytechnicplacement@rkmshome.org",
   hodEmail: "hodcomputer@rkmshome.org",
   website: "https://rkmshome.org.in"
@@ -19,7 +20,7 @@ window.SITE = {
 
 /*
  * status: "upcoming" | "completed" | "tbc"
- * date:   ISO date (YYYY-MM-DD). Used for the countdown.
+ * date:   ISO date (YYYY-MM-DD) once fixed — shows the date and a countdown. Leave "" until confirmed.
  * prepPage: link to a preparation guide for this drive (optional)
  */
 window.DRIVES = [
@@ -28,8 +29,8 @@ window.DRIVES = [
     company: "Finstein Advizory Services LLP",
     role: "SOC & NOC Analyst (Fresher)",
     domain: "Cybersecurity · Security & Network Operations",
-    date: "2026-12-21",
-    dateLabel: "Monday, 21 December 2026",
+    date: "",
+    dateLabel: "",
     mode: "To be confirmed",
     eligibility: "2027 batch · Diploma in Computer Engineering (final year)",
     ctc: "To be announced",
@@ -53,5 +54,5 @@ window.PLACED = [];
 window.NEWS = [
   { date: "2026-12-12", title: "Placement preparation website launched for the 2027 batch", link: "placements/" },
   { date: "2026-12-11", title: "Pre-placement talk held — Finstein Advizory Services LLP (SOC & NOC Analyst)", link: "placements/drives.html" },
-  { date: "2026-12-21", title: "Campus drive: Finstein Advizory Services LLP — Monday, 21 December 2026", link: "placements/prepare.html" }
+  { date: "2026-12-15", title: "Company placements for the 2027 batch begin in the first week of January 2027", link: "placements/" }
 ];

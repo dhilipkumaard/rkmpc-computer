@@ -103,14 +103,14 @@
       ${statusBadge(d.status)}
       <h3 style="margin-top:10px">${esc(d.company)}</h3>
       <p class="muted" style="margin:0">${esc(d.role)} · ${esc(d.domain)}</p>
-      <dl class="meta">
-        <dt>Date</dt><dd>${esc(d.dateLabel)}</dd>
-        ${compact ? "" : `
+      ${(() => {
+        const rows = (d.dateLabel ? `<dt>Date</dt><dd>${esc(d.dateLabel)}</dd>` : "") + (compact ? "" : `
         <dt>Eligibility</dt><dd>${esc(d.eligibility)}</dd>
         <dt>Mode</dt><dd>${esc(d.mode)}</dd>
         <dt>CTC</dt><dd>${esc(d.ctc)}</dd>
-        <dt>Location</dt><dd>${esc(d.location)}</dd>`}
-      </dl>
+        <dt>Location</dt><dd>${esc(d.location)}</dd>`);
+        return rows ? `<dl class="meta">${rows}</dl>` : `<div style="height:10px"></div>`;
+      })()}
       ${d.note ? `<p class="small muted">${esc(d.note)}</p>` : ""}
       ${d.prepPage ? `<a class="btn btn-primary" href="${(window.SITE_ROOT || "") + d.prepPage}">Preparation guide →</a>` : ""}
     </article>`;

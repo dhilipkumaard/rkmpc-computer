@@ -86,14 +86,15 @@
       const drives = window.DRIVES || [];
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const upcoming = drives
-        .filter(d => d.status !== "completed" && new Date(d.date + "T00:00:00") >= today)
+        .filter(d => d.status !== "completed" && (!d.date || new Date(d.date + "T00:00:00") >= today))
         .sort((a, b) => a.date.localeCompare(b.date));
       const box = document.getElementById("next-drive");
 
       if (upcoming.length) {
         const d = upcoming[0];
         box.innerHTML = `<span class="eyebrow">Next drive</span>${driveCard(d, true)}
-          <div class="countdown" id="cd" aria-label="Countdown to drive"></div>`;
+          ${d.date ? `<div class="countdown" id="cd" aria-label="Countdown to drive"></div>` : `<div style="margin-top:10px;display:inline-block;background:#1f2d4d;color:#fff;border-radius:8px;padding:10px 14px;font-size:.95rem">🗓️ Placements begin: <b style="color:#ffd2b3">${esc(SITE.placementStart || "To be announced")}</b></div>`}`;
+        if (d.date) {
         const target = new Date(d.date + "T09:30:00+05:30");
         const cd = document.getElementById("cd");
         const tick = () => {
@@ -105,6 +106,7 @@
             .map(([n, l]) => `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`).join("");
         };
         tick(); setInterval(tick, 30000);
+        }
       } else {
         box.innerHTML = `<div class="card"><h3>No upcoming drives</h3><p class="muted">New drives will be announced here.</p></div>`;
       }
