@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placements · Computer Department · RKM Polytechnic College</title>
+  <meta name="description" content="2027 batch placements of the Department of Computer Engineering, Ramakrishna Mission Polytechnic College, Chennai — drives, preparation guides and results.">
+  <link rel="icon" href="../assets/img/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="p-home" data-root="../" data-section="placements">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">2027 Batch Placements</span>
+        <h1>Placements — 2027 Batch</h1>
+        <p class="lead">Campus drives, preparation material and results for final-year Diploma in Computer Engineering students (2027 batch).</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../placements/prepare.html">Start preparing</a>
+          <a class="btn btn-ghost" href="../placements/drives.html">View all drives</a>
+        </div>
+      </div>
+      <div id="next-drive"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="grid grid-4" id="stats"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Learn</span>
+        <h2>Prepare in simple English</h2>
+      </div>
+      <div class="grid grid-4">
+        <a class="card learn" href="../placements/prepare.html"><span class="big">📚</span><h3>Preparation guide</h3><p class="small muted">33 modules with everyday examples, diagrams, real cases and interview answers.</p></a>
+        <a class="card learn" href="../placements/networking.html"><span class="big">🌐</span><h3>Networking Q&amp;A</h3><p class="small muted">80+ networking interview questions with simple answers and a subnetting table.</p></a>
+        <a class="card learn" href="../placements/glossary.html"><span class="big">📖</span><h3>Glossary</h3><p class="small muted">200+ terms in networking, cybersecurity and ethical hacking — one line each.</p></a>
+        <a class="card learn" href="../placements/quiz.html"><span class="big">✅</span><h3>Practice quiz</h3><p class="small muted">Check yourself with shuffled questions and explanations.</p></a>
+      </div>
+      <div class="fact-strip" id="fact-strip" role="button" tabindex="0" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From pre-placement talk to offer letter</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Pre-placement talk</h3><p class="small muted">The company and faculty explain the role, the selection process and the topics to prepare.</p></li>
+        <li><h3>Preparation</h3><p class="small muted">Students work through the topic guide, the practice quiz and mock interviews with faculty.</p></li>
+        <li><h3>Selection drive</h3><p class="small muted">Aptitude / technical test, technical interview and HR interview, on campus or online.</p></li>
+        <li><h3>Results &amp; offers</h3><p class="small muted">Selected students are announced and listed on the Drives &amp; Results page.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Student checklist</span>
+        <h2>Before every drive</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><h3>Documents</h3><p class="small muted">3 printed copies of your resume, college ID card, mark sheets (originals + photocopies), provisional / course completion certificate, Aadhaar, 2 passport-size photos.</p></div>
+        <div class="card"><h3>Presentation</h3><p class="small muted">Formal dress, polished shoes, ID card worn. Report 30 minutes early. For online rounds: charged laptop, stable internet, quiet room, camera on.</p></div>
+        <div class="card"><h3>Know the company</h3><p class="small muted">Read the company website, the job role and what the team does. Be ready to answer “Why do you want to join us?” in two or three sentences.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/facts.js"></script>
+  <script>
+    (function () {
+      const drives = window.DRIVES || [];
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const upcoming = drives
+        .filter(d => d.status !== "completed" && new Date(d.date + "T00:00:00") >= today)
+        .sort((a, b) => a.date.localeCompare(b.date));
+      const box = document.getElementById("next-drive");
+
+      if (upcoming.length) {
+        const d = upcoming[0];
+        box.innerHTML = `<span class="eyebrow">Next drive</span>${driveCard(d, true)}
+          <div class="countdown" id="cd" aria-label="Countdown to drive"></div>`;
+        const target = new Date(d.date + "T09:30:00+05:30");
+        const cd = document.getElementById("cd");
+        const tick = () => {
+          let ms = Math.max(0, target - new Date());
+          const days = Math.floor(ms / 864e5); ms -= days * 864e5;
+          const hrs = Math.floor(ms / 36e5); ms -= hrs * 36e5;
+          const min = Math.floor(ms / 6e4);
+          cd.innerHTML = [[days, "days"], [hrs, "hours"], [min, "mins"]]
+            .map(([n, l]) => `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`).join("");
+        };
+        tick(); setInterval(tick, 30000);
+      } else {
+        box.innerHTML = `<div class="card"><h3>No upcoming drives</h3><p class="muted">New drives will be announced here.</p></div>`;
+      }
+
+      const fs = document.getElementById("fact-strip");
+      if (fs && window.currentFact) {
+        const f = currentFact();
+        fs.innerHTML = `<span class="big" aria-hidden="true">${f.icon}</span><div><span class="eyebrow" style="margin:0">⚡ Cyber fact of the hour · ${f.type === "Tip" ? "Stay safe" : f.type}</span><b>${esc(f.title)}</b> — <span class="muted">${esc(f.text)}</span></div>`;
+        fs.addEventListener("click", showFact);
+        fs.addEventListener("keydown", e => { if (e.key === "Enter") showFact(); });
+      }
+
+      const placed = window.PLACED || [];
+      const companies = new Set(drives.map(d => d.company)).size;
+      const done = drives.filter(d => d.status === "completed").length;
+      document.getElementById("stats").innerHTML = [
+        [companies, "Companies so far"],
+        [upcoming.length, "Upcoming drives"],
+        [done, "Drives completed"],
+        [placed.length, "Students placed"]
+      ].map(([n, l]) => `<div class="card stat"><b>${n}</b><span>${l}</span></div>`).join("");
+    })();
+  </script>
+</body>
+</html>

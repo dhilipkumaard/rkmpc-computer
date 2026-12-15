@@ -1,31 +1,36 @@
-# Placement Cell – Department of Computer Engineering
+# Computer Department – Department of Computer Engineering
 Ramakrishna Mission Polytechnic College, Chennai (a unit of Ramakrishna Mission Students' Home)
 
-A static website (plain HTML, CSS and JavaScript, no build step) for the department's placement activities.
+The Computer Department website (plain HTML, CSS and JavaScript, no build step). Placement content lives under `/placements`.
 
 ## Pages
-| File | Purpose |
-|---|---|
-| `index.html` | Home – next drive with countdown, stats, learning links, cyber fact of the hour |
-| `drives.html` | All drives (upcoming / completed) and placed students |
-| `prepare.html` | 33 easy-English modules (18 pre-placement topics + 15 extra), each with a one-line meaning, an everyday Indian example, What/Why/Where/How, diagram, real cases, analyst scenarios and interview Q&A; progress tracker; 10-day plan; print to PDF |
-| `networking.html` | Networking fundamentals interview Q&A (80+ questions) with diagrams and a subnetting table |
-| `glossary.html` | 200+ terms – networking, cybersecurity, ethical hacking – with search and filters |
-| `quiz.html` | Shuffled practice quiz with explanations |
+| File | URL | Purpose |
+|---|---|---|
+| `index.html` | `/` | Department home – announcements, next drive, sections |
+| `placements/index.html` | `/placements` | Placements overview (current batch: 2027) |
+| `placements/drives.html` | `/placements/drives` | Drives & results, placed students |
+| `placements/prepare.html` | `/placements/prepare` | 33-module SOC & NOC preparation guide |
+| `placements/networking.html` | `/placements/networking` | Networking interview Q&A |
+| `placements/glossary.html` | `/placements/glossary` | Glossary |
+| `placements/quiz.html` | `/placements/quiz` | Practice quiz |
+
+Old links (`/prepare`, `/drives`, `/networking`, `/glossary`, `/quiz`) redirect to the new `/placements/...` addresses (see `vercel.json`).
+
+To add a new department section later (e.g. Faculty, Labs), create its page, give its `<body>` the right `data-root` (`""` at the root, `"../"` inside a folder), and add a link in `assets/js/site.js`.
 
 Every page shows a **"Cyber fact of the hour"** pop-up (60 facts on attacks, scams, tools, India, careers). It opens once per hour automatically and anytime from the floating button.
 
 ## Updating content
 | What | File |
 |---|---|
-| Drives, results, placed students | `assets/js/data.js` |
+| Drives, results, placed students, announcements, current placement batch | `assets/js/data.js` |
 | Pre-placement topic modules | `assets/js/modules-talk.js` |
 | Extra modules | `assets/js/modules-more.js` |
 | Diagrams | `assets/js/diagrams.js` |
 | Networking Q&A | `assets/js/net-qa.js` |
 | Glossary | `assets/js/glossary.js` |
 | Hourly facts | `assets/js/facts.js` |
-| Quiz | `QUIZ` array in `quiz.html` |
+| Quiz | `QUIZ` array in `placements/quiz.html` |
 
 Commit and push — Vercel redeploys automatically.
 

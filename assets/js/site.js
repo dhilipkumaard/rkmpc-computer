@@ -3,33 +3,69 @@
   const S = window.SITE || {};
   const page = document.body.dataset.page || "";
 
-  const links = [
-    ["index.html", "Home", "home"],
-    ["drives.html", "Drives", "drives"],
-    ["prepare.html", "Prepare", "prepare"],
-    ["networking.html", "Networking Q&A", "networking"],
-    ["glossary.html", "Glossary", "glossary"],
-    ["quiz.html", "Quiz", "quiz"]
+  // Helpers shared by pages
+  window.store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+      catch (e) { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+    }
+  };
+
+  window.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+
+  const root = document.body.dataset.root || "";
+  const section = document.body.dataset.section || "";
+  window.SITE_ROOT = root;
+
+  // Placements sub-pages (shown in the dropdown and as a sub-menu on placement pages)
+  const P = [
+    ["placements/", "Overview", "p-home"],
+    ["placements/drives.html", "Drives & Results", "drives"],
+    ["placements/prepare.html", "Preparation Guide", "prepare"],
+    ["placements/networking.html", "Networking Q&A", "networking"],
+    ["placements/glossary.html", "Glossary", "glossary"],
+    ["placements/quiz.html", "Practice Quiz", "quiz"]
   ];
+  const cur = (k) => (k === page ? ' aria-current="page"' : "");
 
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap">
-      <a class="brand" href="index.html">
-        <img src="assets/img/emblem.png" alt="Ramakrishna Mission emblem" width="38" height="46">
+      <a class="brand" href="${root || "./"}">
+        <img src="${root}assets/img/emblem.png" alt="Ramakrishna Mission emblem" width="38" height="46">
         <div>
-          <strong>Placement Cell · Computer Engineering</strong>
+          <strong>Computer Department</strong>
           <span>${S.college || ""}</span>
         </div>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav">
-        ${links.map(([href, label, key]) =>
-          `<a href="${href}"${key === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
+        <a href="${root || "./"}"${cur("home")}>Home</a>
+        <div class="dd${section === "placements" ? " active" : ""}">
+          <a href="${root}placements/" class="dd-top"${section === "placements" ? ' aria-current="page"' : ""}>Placements <span aria-hidden="true">▾</span></a>
+          <div class="dd-menu">
+            <span class="dd-label">${esc(S.placementBatch || "")} Batch</span>
+            ${P.map(([h, l, k]) => `<a href="${root}${h}"${cur(k)}>${l}</a>`).join("")}
+          </div>
+        </div>
       </nav>
     </div>`;
   document.body.prepend(header);
+
+  if (section === "placements") {
+    const sub = document.createElement("nav");
+    sub.className = "subnav";
+    sub.setAttribute("aria-label", "Placements");
+    sub.innerHTML = `<div class="wrap"><span class="subnav-title">🎓 Placements · ${esc(S.placementBatch || "")} Batch</span>
+      ${P.map(([h, l, k]) => `<a href="${root}${h}"${cur(k)}>${l}</a>`).join("")}</div>`;
+    header.after(sub);
+  }
 
   const toggle = header.querySelector(".nav-toggle");
   const nav = header.querySelector(".nav");
@@ -55,20 +91,6 @@
     </div>`;
   document.body.append(footer);
 
-  // Helpers shared by pages
-  window.store = {
-    get(key, fallback) {
-      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
-      catch (e) { return fallback; }
-    },
-    set(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
-    }
-  };
-
-  window.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
   window.statusBadge = (status) => {
     const map = { upcoming: ["badge-up", "Upcoming"], completed: ["badge-done", "Completed"], tbc: ["badge-tbc", "To be confirmed"] };
     const [cls, label] = map[status] || map.tbc;
@@ -90,6 +112,6 @@
         <dt>Location</dt><dd>${esc(d.location)}</dd>`}
       </dl>
       ${d.note ? `<p class="small muted">${esc(d.note)}</p>` : ""}
-      ${d.prepPage ? `<a class="btn btn-primary" href="${d.prepPage}">Preparation guide →</a>` : ""}
+      ${d.prepPage ? `<a class="btn btn-primary" href="${(window.SITE_ROOT || "") + d.prepPage}">Preparation guide →</a>` : ""}
     </article>`;
 })();

@@ -1,4 +1,11 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/prepare", "destination": "/placements/prepare", "permanent": true },
+    { "source": "/drives", "destination": "/placements/drives", "permanent": true },
+    { "source": "/networking", "destination": "/placements/networking", "permanent": true },
+    { "source": "/glossary", "destination": "/placements/glossary", "permanent": true },
+    { "source": "/quiz", "destination": "/placements/quiz", "permanent": true }
+  ]
 }

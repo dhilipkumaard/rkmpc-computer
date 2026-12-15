@@ -529,7 +529,7 @@ Action: IP blocked; user informed; ticket #4521 closed as attempted attack</code
     { q: "You don't know the answer to a technical question. What do you say?", a: "Say honestly: “I am not sure, sir/madam, but I would find it in the documentation or ask my senior.” Then share whatever related point you do know. Never bluff." }
   ],
   qa: [
-    { q: "Tell me about yourself.", a: "“I am ___, a 2026 Diploma in Computer Engineering graduate from Ramakrishna Mission Polytechnic College, Chennai. I became interested in networking and security during my course. I practised with Wazuh, Nmap and Wireshark, and completed some TryHackMe rooms. I want to start my career as a SOC analyst and grow into incident response.”" },
+    { q: "Tell me about yourself.", a: "“I am ___, a final-year Diploma in Computer Engineering student (2027 batch) at Ramakrishna Mission Polytechnic College, Chennai. I became interested in networking and security during my course. I practised with Wazuh, Nmap and Wireshark, and completed some TryHackMe rooms. I want to start my career as a SOC analyst and grow into incident response.”" },
     { q: "Why should we hire you?", a: "“I have strong networking basics, I have practised SOC tools hands-on, I am ready for shift work, and I learn quickly. I will be a reliable L1 analyst from day one and keep improving.”" },
     { q: "Are you okay with night shifts?", a: "Answer honestly. If yes: “Yes, I understand security monitoring must run 24×7 and I am comfortable with rotational shifts.”" }
   ]
