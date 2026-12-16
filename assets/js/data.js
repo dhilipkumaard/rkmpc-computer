@@ -52,6 +52,7 @@ window.PLACED = [];
  * link is optional and is a path from the site root, e.g. "placements/prepare.html"
  */
 window.NEWS = [
+  { date: "2026-12-16", title: "Interview Q&A PDF (Networking + Cybersecurity, 198 questions) now available to download", link: "placements/Interview_QA_Networking_Cybersecurity.pdf" },
   { date: "2026-12-12", title: "Placement preparation website launched for the 2027 batch", link: "placements/" },
   { date: "2026-12-11", title: "Pre-placement talk held — Finstein Advizory Services LLP (SOC & NOC Analyst)", link: "placements/drives.html" },
   { date: "2026-12-15", title: "Company placements for the 2027 batch begin in the first week of January 2027", link: "placements/" }
