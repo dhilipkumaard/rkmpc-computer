@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fab Lab (Coming soon) · Computer Department · RKM Polytechnic College</title>
-  <meta name="description" content="Fab Lab — Centre for Digital Innovation & Emerging Technologies, Department of Computer Engineering, Ramakrishna Mission Polytechnic College, Chennai. Coming soon.">
+  <title>Fab Lab · CDIET · Computer Department · RKM Polytechnic College</title>
+  <meta name="description" content="Fab Lab — Centre for Digital Innovation & Emerging Technologies (CDIET), Department of Computer Engineering, Ramakrishna Mission Polytechnic College, Chennai.">
   <link rel="icon" href="../assets/img/emblem.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
@@ -14,29 +14,124 @@
 
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">Centre for Digital Innovation &amp; Emerging Technologies</span>
-      <h1>Fab Lab <span class="soon-badge" style="font-size:.9rem;padding:4px 12px">Coming soon</span></h1>
-      <p class="lead">Hands-on lab sessions for Computer Engineering students in four emerging-technology areas. Session plans, tasks and student work will appear here soon.</p>
+      <span class="eyebrow">Centre for Digital Innovation &amp; Emerging Technologies (CDIET)</span>
+      <h1>Fab Lab <span class="soon-badge" style="font-size:.9rem;padding:4px 12px">Proposed framework</span></h1>
+      <p class="lead">A hands-on technology learning environment where students explore emerging technologies, use industry-relevant tools, build practical skills, develop prototypes and document their work. The centre is organised into four specialised divisions.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="Fab_Lab_Framework_Computer_Engineering.pdf" target="_blank" rel="noopener">📄 View the framework (PDF)</a>
+        <a class="btn btn-ghost" href="Fab_Lab_Framework_Computer_Engineering.pdf" download>⬇ Download PDF</a>
+      </div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Lab areas</span>
-        <h2>Four labs</h2>
+        <span class="eyebrow">Four divisions</span>
+        <h2>What students can learn</h2>
       </div>
-      <div class="grid grid-4">
-        <div class="card lab-card"><span class="big">🤖</span><h3>AI &amp; Generative AI</h3><p class="small muted">Coming soon</p></div>
-        <div class="card lab-card"><span class="big">🛡️</span><h3>Cybersecurity &amp; Network Operations</h3><p class="small muted">Coming soon</p></div>
-        <div class="card lab-card"><span class="big">📡</span><h3>IoT &amp; Smart Systems</h3><p class="small muted">Coming soon</p></div>
-        <div class="card lab-card"><span class="big">☁️</span><h3>Cloud, DevOps &amp; Software Engineering</h3><p class="small muted">Coming soon</p></div>
+      <div class="grid grid-2" id="divisions"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Setup</span>
+        <h2>Suggested software infrastructure</h2>
       </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Infrastructure</th><th>Recommended software</th></tr></thead>
+        <tbody>
+          <tr><td>Operating system</td><td>Ubuntu Linux</td></tr>
+          <tr><td>Programming environment</td><td>Python, Visual Studio Code</td></tr>
+          <tr><td>Code repository</td><td>GitLab Community Edition / GitHub</td></tr>
+          <tr><td>Virtualisation</td><td>VirtualBox / Proxmox VE</td></tr>
+          <tr><td>Container platform</td><td>Docker</td></tr>
+          <tr><td>AI platform</td><td>Ollama + Open WebUI</td></tr>
+          <tr><td>IoT platform</td><td>Node-RED + Mosquitto MQTT</td></tr>
+          <tr><td>Cybersecurity platform</td><td>Kali Linux + Wazuh</td></tr>
+          <tr><td>Learning management</td><td>Moodle</td></tr>
+          <tr><td>Analytics and reporting</td><td>Jupyter Notebook + Metabase</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Learning and implementation approach</h3>
+          <ul class="small" style="padding-left:1.2em;margin:0">
+            <li>Each division is a practical learning workstation, not a lecture-only facility.</li>
+            <li>Open-source software wherever practical; proprietary products and free-tier services are clearly identified.</li>
+            <li>Guided exercises, sandbox environments and supervised practice before independent work.</li>
+            <li>Student teams keep source code, configuration files, technical notes and demonstrations in version-controlled repositories.</li>
+            <li>Cybersecurity exercises only on isolated, authorised lab networks — never test tools against systems without permission.</li>
+            <li>Tools and versions are reviewed periodically, because open-source projects and cloud free-tier terms can change.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Useful learning resources</h3>
+          <ul class="small" style="padding-left:1.2em;margin:0 0 12px">
+            <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.kaggle.com/" target="_blank" rel="noopener">Kaggle</a></li>
+            <li><a href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face</a></li>
+            <li><a href="https://owasp.org/" target="_blank" rel="noopener">OWASP</a></li>
+            <li><a href="https://www.netacad.com/" target="_blank" rel="noopener">Cisco Networking Academy</a></li>
+            <li><a href="https://roadmap.sh/" target="_blank" rel="noopener">Developer Roadmaps</a></li>
+          </ul>
+          <div class="callout tip" style="margin:0"><b>Recommended outcome:</b> practical exposure to tools and workflows, a portfolio of documented work, collaboration using version control, and learning shown through supervised lab activities and industry-oriented assignments.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Document</span>
+        <h2>Fab Lab Framework — PDF</h2>
+        <p class="muted small">If the document doesn't show below (common on phones), use the <a href="Fab_Lab_Framework_Computer_Engineering.pdf" target="_blank" rel="noopener">View PDF</a> link.</p>
+      </div>
+      <object class="pdf-view" data="Fab_Lab_Framework_Computer_Engineering.pdf" type="application/pdf" aria-label="Fab Lab Framework PDF">
+        <p><a class="btn btn-primary" href="Fab_Lab_Framework_Computer_Engineering.pdf" target="_blank" rel="noopener">Open the PDF</a></p>
+      </object>
     </div>
   </section>
 
   <script src="../assets/js/data.js"></script>
   <script src="../assets/js/site.js"></script>
   <script src="../assets/js/facts.js"></script>
+  <script>
+  (function () {
+    // Content from the CDIET Fab Lab Framework document
+    const D = [
+      { icon: "🤖", title: "AI & Generative AI",
+        learn: ["Python for AI and Machine Learning", "Generative AI and Large Language Models (LLMs)", "Prompt Engineering", "AI Agents and Automation", "Chatbot Development", "Retrieval-Augmented Generation (RAG)", "Computer Vision and Image Recognition", "AI API Integration"],
+        tools: [["Python", "AI programming"], ["Jupyter Notebook", "Interactive coding and experiments"], ["Google Colab", "Cloud-based experimentation; free tier"], ["Scikit-learn", "Machine Learning"], ["TensorFlow", "Deep Learning"], ["PyTorch", "AI model development"], ["Hugging Face", "Open models, datasets and model tools"], ["Ollama", "Run language models locally"], ["LangChain", "LLM application development"], ["Flowise", "Visual AI workflow development"], ["Open WebUI", "Interface for locally hosted AI models"]] },
+      { icon: "🛡️", title: "Cybersecurity & Network Operations",
+        learn: ["Ethical Hacking in authorised lab environments", "Network Security", "Vulnerability Assessment", "Penetration Testing", "Security Operations Centre (SOC) concepts", "SIEM Tools and Log Analysis", "Digital Forensics", "Incident Detection and Response"],
+        tools: [["Kali Linux", "Security testing environment"], ["Wireshark", "Network packet analysis"], ["Nmap", "Network discovery and scanning"], ["Metasploit Framework", "Controlled security testing"], ["OWASP ZAP", "Web application security testing"], ["Greenbone Community Edition", "Vulnerability assessment"], ["Wazuh", "Security monitoring and SIEM"], ["Suricata", "Network threat detection"], ["Autopsy", "Digital forensics"], ["Security Onion", "SOC monitoring and investigation"]] },
+      { icon: "📡", title: "IoT & Smart Systems",
+        learn: ["Arduino and ESP32 Programming", "Raspberry Pi and Embedded Linux", "Sensors and Embedded Systems", "MQTT Communication Protocol", "IoT Web Dashboard Development", "Edge Computing", "Wireless Communication", "Smart Device Automation"],
+        tools: [["Arduino IDE", "Microcontroller programming"], ["PlatformIO", "Embedded development"], ["ESP-IDF", "ESP32 development framework"], ["Raspberry Pi OS", "Embedded Linux operating system"], ["Node-RED", "Visual IoT programming and workflows"], ["Mosquitto", "MQTT IoT messaging broker"], ["ThingsBoard Community Edition", "IoT device management and dashboards"], ["Home Assistant", "Smart device automation"], ["Wokwi", "Online electronics simulation"], ["KiCad", "PCB design"]] },
+      { icon: "☁️", title: "Cloud, DevOps & Software Engineering",
+        learn: ["AWS, Microsoft Azure and Google Cloud fundamentals", "Linux Server Administration", "Docker and Containerisation", "Kubernetes Fundamentals", "Git and GitHub", "CI/CD Pipeline Automation", "Full-Stack Web Development", "REST API Development and Deployment"],
+        tools: [["Ubuntu Server", "Linux server administration"], ["VirtualBox", "Desktop virtualisation"], ["Proxmox VE", "Open-source virtualisation platform"], ["Docker", "Containerisation"], ["Kubernetes", "Container orchestration"], ["Jenkins", "CI/CD automation"], ["Git", "Version control"], ["GitLab Community Edition", "Self-hosted source code and DevOps platform"], ["Visual Studio Code", "Code editing and development"], ["Node.js", "Backend development runtime"], ["React", "Frontend user-interface development"], ["Nginx", "Web server and reverse proxy"], ["Postman", "API testing; free tier, not fully open source"]] }
+    ];
+    document.getElementById("divisions").innerHTML = D.map((d, i) => `
+      <article class="card lab-card">
+        <span class="big" aria-hidden="true">${d.icon}</span>
+        <span class="topic-num">DIVISION ${i + 1}</span>
+        <h3>${esc(d.title)}</h3>
+        <ul class="small" style="padding-left:1.2em">${d.learn.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <details class="qa"><summary>Recommended tools (${d.tools.length})</summary>
+          <div class="ans"><div class="table-wrap"><table><tbody>${d.tools.map(t => `<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td></tr>`).join("")}</tbody></table></div></div>
+        </details>
+      </article>`).join("");
+  })();
+  </script>
 </body>
 </html>
