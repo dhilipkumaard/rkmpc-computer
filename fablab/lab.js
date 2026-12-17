@@ -17,16 +17,43 @@
   const list = (arr, tag = "ol") => arr && arr.length ? `<${tag} class="small steps-ol">${arr.map(s => `<li>${esc(s)}</li>`).join("")}</${tag}>` : "";
   const isDemo = (ui, li) => C.demo && C.demo.unit === ui && C.demo.lesson === li;
 
+  // Full (detailed) lesson — used when a lesson has a `full` object; HTML in these fields is authored by us.
+  const fullHTML = (key, ui, li, l, f) => `
+    <div class="fl-full">
+      <div class="fl-sec"><h4>📖 Understand</h4>${f.explain.map(p => `<p>${p}</p>`).join("")}</div>
+      ${f.diagram ? `<div class="fl-sec fl-diagram">${f.diagram}</div>` : ""}
+      ${f.terms ? `<div class="fl-sec"><h4>🔑 Key words</h4><dl class="fl-terms">${f.terms.map(([t, m]) => `<div><dt>${esc(t)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl></div>` : ""}
+      ${f.dataset ? `<div class="fl-sec fl-data"><h4>📁 Dataset for this lesson <span class="muted small">(sample data made for practice)</span></h4><ul>${f.dataset.map(([n, d, h]) => `<li>${h ? `<a href="${h}" download>⬇ ${esc(n)}</a>` : `<b>${esc(n)}</b>`} — ${esc(d)}</li>`).join("")}</ul></div>` : ""}
+      <div class="fl-sec"><h4>🛠️ Step by step</h4>
+        <ol class="fl-steps">${f.steps.map(s => `<li><div class="fs-do">${s.do}</div>${s.cmd ? code(s.cmd) : ""}<div class="fs-see"><span>👀 You should see</span>${s.see}</div></li>`).join("")}</ol>
+        ${isDemo(ui, li) ? `<a class="btn btn-primary" href="${C.demo.href}">▶ Open the full demo session</a>` : ""}</div>
+      <div class="fl-sec fl-example"><h4>💡 Worked example — ${esc(f.example.title)}</h4>${code(f.example.code)}
+        ${f.example.output ? `<div class="fl-out"><span>Output</span><pre>${esc(f.example.output)}</pre></div>` : ""}
+        ${(f.example.images || []).map(([src, cap]) => `<figure class="fl-img"><img src="${src}" alt="${esc(cap)}" ><figcaption>${esc(cap)}</figcaption></figure>`).join("")}
+        ${f.example.note ? `<p class="fl-note">${f.example.note}</p>` : ""}</div>
+      <div class="fl-sec"><h4>⚠️ Common mistakes and fixes</h4>
+        <div class="fl-mistakes">${f.mistakes.map(([p, s]) => `<div><code>${esc(p)}</code><p>${esc(s)}</p></div>`).join("")}</div></div>
+      <div class="fl-sec fl-practice"><h4>✍️ Practice task</h4><p>${f.practice}</p></div>
+      <div class="fl-sec"><h4>❓ Quick quiz</h4>
+        ${f.quiz.map((q, qi) => `<div class="fl-q" data-a="${q.a}"><p><b>Q${qi + 1}.</b> ${esc(q.q)}</p>
+          <div class="fl-opts">${q.o.map((o, oi) => `<button type="button" data-i="${oi}">${esc(o)}</button>`).join("")}</div>
+          <p class="fl-why" hidden>${esc(q.why)}</p></div>`).join("")}</div>
+      ${f.links ? `<div class="fl-sec"><h4>🔗 Learn more (free)</h4><ul class="fl-links">${f.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join("")}</ul></div>` : ""}
+      <label class="check${done.has(key) ? " on" : ""}"><input type="checkbox" data-key="${key}" ${done.has(key) ? "checked" : ""}> Mark lesson complete</label>
+    </div>`;
+
   const lessonHTML = (x) => {
     const { key, ui, li, l } = x;
-    return `
-    <details class="lesson-item${done.has(key) ? " is-done" : ""}" id="l-${key.replace(".", "-")}">
+    const head = `
+    <details class="lesson-item${done.has(key) ? " is-done" : ""}${l.full ? " is-full" : ""}" id="l-${key.replace(".", "-")}">
       <summary>
         <span class="l-num">${key}</span>
-        <span class="l-title">${esc(l.t)}</span>
+        <span class="l-title">${esc(l.t)}${l.full ? ` <span class="l-full-tag">Full lesson</span>` : ""}</span>
         <span class="l-min">⏱ ${l.min} min</span>
         <span class="l-tick" aria-hidden="true">✓</span>
-      </summary>
+      </summary>`;
+    if (l.full) return head + `<div class="l-body">${fullHTML(key, ui, li, l, l.full)}</div></details>`;
+    return head + `
       <div class="l-body">
         <div class="l-sec"><b>📖 Learn</b><p>${esc(l.learn)}</p></div>
         <div class="l-sec"><b>🛠️ Do</b>${list(l.do)}
@@ -187,6 +214,14 @@
   root.addEventListener("click", (e) => {
     const r = e.target.closest(".reveal");
     if (r) { const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? "Show answer" : "Hide answer"; }
+    const opt = e.target.closest(".fl-opts button");
+    if (opt) {
+      const box = opt.closest(".fl-q"), ans = +box.dataset.a;
+      box.querySelectorAll(".fl-opts button").forEach((btn, i) => { btn.disabled = true; if (i === ans) btn.classList.add("ok"); });
+      if (+opt.dataset.i !== ans) opt.classList.add("bad");
+      const w = box.querySelector(".fl-why"); w.hidden = false;
+      w.textContent = (+opt.dataset.i === ans ? "✅ Correct. " : "❌ Not quite. ") + w.textContent.replace(/^(✅ Correct\. |❌ Not quite\. )/, "");
+    }
     const b = e.target.closest(".copy");
     if (b) {
       const txt = b.nextElementSibling.innerText;
@@ -215,6 +250,6 @@
   window.addEventListener("beforeprint", () => {
     root.querySelectorAll(".tabsec").forEach(s => (s.hidden = false));
     root.querySelectorAll("details").forEach(d => (d.open = true));
-    root.querySelectorAll(".answer").forEach(a => (a.hidden = false));
+    root.querySelectorAll(".answer, .fl-why").forEach(a => (a.hidden = false));
   });
 })();
