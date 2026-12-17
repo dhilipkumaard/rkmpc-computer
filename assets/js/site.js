@@ -71,7 +71,7 @@
           </div>
         </div>
         <div class="dd${section === "fablab" ? " active" : ""}">
-          <a href="${root}fablab/" class="dd-top"${section === "fablab" ? ' aria-current="page"' : ""}>Fab Lab <span class="soon-badge">Soon</span> <span aria-hidden="true">▾</span></a>
+          <a href="${root}fablab/" class="dd-top"${section === "fablab" ? ' aria-current="page"' : ""}>Fab Lab <span aria-hidden="true">▾</span></a>
           <div class="dd-menu">
             <span class="dd-label">CDIET</span>
             ${FL.map(([h, l, k]) => `<a href="${root}${h}"${curFL(h)}>${l}</a>`).join("")}
