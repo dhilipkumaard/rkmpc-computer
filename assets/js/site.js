@@ -40,8 +40,7 @@
     ["fablab/cyber.html", "🛡️ Cybersecurity & Network Ops", "cyber"],
     ["fablab/iot.html", "📡 IoT & Smart Systems", "iot"],
     ["fablab/cloud.html", "☁️ Cloud, DevOps & SE", "cloud"],
-    ["fablab/demo-cloud.html", "▶ Demo session", "fablab-demo"],
-    ["fablab/lms.html", "🏫 LMS & Lab Platform", "fablab-lms"]
+    ["fablab/demo-cloud.html", "▶ Demo session", "fablab-demo"]
   ];
   const lab = document.body.dataset.lab || "";
   const curFL = (h) => {

@@ -1,80 +1,220 @@
-/* Renders one Fab Lab division page from LABS[<body data-lab>] */
+/* Fab Lab course page — renders COURSES[<body data-lab>] like an online course */
 (function () {
   const id = document.body.dataset.lab;
-  const L = (window.LABS || {})[id];
+  const C = (window.COURSES || {})[id];
   const root = document.getElementById("lab");
-  if (!L || !root) return;
+  if (!C || !root) return;
   const F = "../fablab/";
-  document.title = `${L.title} · Fab Lab · Computer Department`;
+  document.title = `${C.title} · Fab Lab Course · Computer Department`;
 
-  const codeBlock = (c) => `<div class="codebox"><button class="copy" type="button">Copy</button><pre><code>${esc(c)}</code></pre></div>`;
+  const KEY = `fablab-${id}-done`;
+  const done = new Set(store.get(KEY, []));
+  const lessons = [];
+  C.units.forEach((u, ui) => u.lessons.forEach((l, li) => lessons.push({ key: `${ui + 1}.${li + 1}`, ui, li, l })));
+  const totalMin = lessons.reduce((n, x) => n + x.l.min, 0);
+  const cats = [...new Set(C.tools.map(t => t.cat))];
+  const code = (c) => `<div class="codebox"><button class="copy" type="button">Copy</button><pre><code>${esc(c)}</code></pre></div>`;
+  const list = (arr, tag = "ol") => arr && arr.length ? `<${tag} class="small steps-ol">${arr.map(s => `<li>${esc(s)}</li>`).join("")}</${tag}>` : "";
+  const isDemo = (ui, li) => C.demo && C.demo.unit === ui && C.demo.lesson === li;
+
+  const lessonHTML = (x) => {
+    const { key, ui, li, l } = x;
+    return `
+    <details class="lesson-item${done.has(key) ? " is-done" : ""}" id="l-${key.replace(".", "-")}">
+      <summary>
+        <span class="l-num">${key}</span>
+        <span class="l-title">${esc(l.t)}</span>
+        <span class="l-min">⏱ ${l.min} min</span>
+        <span class="l-tick" aria-hidden="true">✓</span>
+      </summary>
+      <div class="l-body">
+        <div class="l-sec"><b>📖 Learn</b><p>${esc(l.learn)}</p></div>
+        <div class="l-sec"><b>🛠️ Do</b>${list(l.do)}
+          ${isDemo(ui, li) ? `<a class="btn btn-primary" href="${C.demo.href}">▶ Open the full demo session</a>` : ""}</div>
+        <div class="l-sec"><b>❓ Check yourself</b><p>${esc(l.q)}</p>
+          <button class="btn btn-ghost reveal" type="button">Show answer</button><p class="answer" hidden>✅ ${esc(l.a)}</p></div>
+        <label class="check${done.has(key) ? " on" : ""}"><input type="checkbox" data-key="${key}" ${done.has(key) ? "checked" : ""}> Mark lesson complete</label>
+      </div>
+    </details>`;
+  };
+
+  const toolHTML = (t, i) => `
+    <details class="tool-guide" data-cat="${esc(t.cat)}" data-search="${esc((t.name + " " + t.what + " " + t.cat).toLowerCase())}">
+      <summary>
+        <span class="tg-name">${esc(t.name)}</span>
+        <span class="tg-what">${esc(t.what)}</span>
+        <span class="tg-tags"><span class="tag">${esc(t.cat)}</span>${t.extra ? `<span class="tag extra">Added</span>` : ""}</span>
+      </summary>
+      <div class="tg-body">
+        <p class="small muted">Licence / cost: <b>${esc(t.lic)}</b></p>
+        <div class="tg-steps">
+          <div><h5>① Install</h5>${list(t.install && t.install.steps)}${t.install && t.install.cmd ? code(t.install.cmd) : ""}</div>
+          <div><h5>② Configure</h5>${list(t.config && t.config.steps)}${t.config && t.config.cmd ? code(t.config.cmd) : ""}${!t.config ? `<p class="small muted">No configuration needed.</p>` : ""}</div>
+          <div><h5>③ Use</h5>${list(t.use && t.use.steps)}${t.use && t.use.cmd ? code(t.use.cmd) : ""}</div>
+          <div><h5>④ Check it works</h5><p class="small">${esc(t.verify || "")}</p></div>
+          ${t.fix && t.fix.length ? `<div><h5>⑤ If something goes wrong</h5><div class="table-wrap"><table><tbody>${t.fix.map(f => `<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+        </div>
+      </div>
+    </details>`;
+
+  const lvl = { Beginner: "badge-done", Intermediate: "badge-tbc", Advanced: "badge-up" };
+  const problemHTML = (p, i) => `
+    <article class="card problem" data-level="${p.level}">
+      <div class="tool-head"><span class="topic-num">PS-${C.code.split("-")[1]}-${String(i + 1).padStart(2, "0")}</span><span class="badge ${lvl[p.level] || ""}">${esc(p.level)}</span></div>
+      <h3>${esc(p.t)}</h3>
+      <p class="small"><b>🇮🇳 The problem:</b> ${esc(p.ctx)}</p>
+      <p class="small"><b>🛠️ Build:</b> ${esc(p.build)}</p>
+      <p class="small"><b>📊 Data / hardware:</b> ${esc(p.data)}</p>
+      <p class="small" style="margin:0"><b>🧰 Tools:</b> ${esc(p.tools)}</p>
+    </article>`;
 
   root.innerHTML = `
-  <section class="hero">
+  <section class="hero course-hero">
     <div class="wrap">
-      <span class="eyebrow"><a href="${F}" style="color:inherit">Fab Lab</a> · CDIET · Division</span>
-      <h1><span aria-hidden="true">${L.icon}</span> ${esc(L.title)}</h1>
-      <p class="lead">${esc(L.intro)}</p>
+      <span class="eyebrow"><a href="${F}" style="color:inherit">Fab Lab</a> · CDIET · Course ${esc(C.code)}</span>
+      <h1><span aria-hidden="true">${C.icon}</span> ${esc(C.title)}</h1>
+      <p class="lead">${esc(C.intro)}</p>
+      <div class="meta-row">
+        <span>📚 ${C.units.length} units</span><span>🎬 ${lessons.length} lessons</span><span>⏱️ ~${Math.round(totalMin / 60)} hours</span>
+        <span>🧰 ${C.tools.length} tool guides</span><span>🇮🇳 ${C.problems.length} problem statements</span>
+      </div>
+      <div class="course-progress">
+        <div class="small"><b id="cp-label"></b></div>
+        <div class="progress"><i id="cp-bar"></i></div>
+      </div>
       <div class="btn-row">
-        ${id === "cloud" ? `<a class="btn btn-primary" href="${F}demo-cloud.html">▶ Demo session</a>` : ""}
-        <a class="btn ${id === "cloud" ? "btn-ghost" : "btn-primary"}" href="#tools">Tools &amp; how to use them</a>
-        <a class="btn btn-ghost" href="#exercises">Lab exercises</a>
-        <a class="btn btn-ghost" href="${F}lms.html">LMS &amp; lab platform</a>
+        <button class="btn btn-primary" id="continue" type="button">▶ Start learning</button>
+        ${C.demo ? `<a class="btn btn-ghost" href="${C.demo.href}">Demo session</a>` : ""}
       </div>
     </div>
   </section>
 
-  <section class="block"><div class="wrap">
+  <nav class="course-tabs" aria-label="Course sections"><div class="wrap">
+    <a href="#course" data-tab="course">📚 Course</a>
+    <a href="#tools" data-tab="tools">🧰 Tools &amp; setup</a>
+    <a href="#problems" data-tab="problems">🇮🇳 Problem statements</a>
+    <a href="#about" data-tab="about">📋 About &amp; assessment</a>
+  </div></nav>
+
+  <section class="block tabsec" data-sec="course"><div class="wrap course-layout">
+    <aside class="toc course-toc">${C.units.map((u, ui) => `<a href="#u-${ui + 1}" data-unit="${ui}"><span class="dot"></span><span><b>Unit ${ui + 1}</b> ${esc(u.t)}</span><span class="u-count"></span></a>`).join("")}</aside>
+    <div>${C.units.map((u, ui) => `
+      <section class="unit" id="u-${ui + 1}">
+        <div class="unit-head"><span class="topic-num">UNIT ${ui + 1}</span><h2>${esc(u.t)}</h2><span class="u-count small muted" data-unit="${ui}"></span></div>
+        ${lessons.filter(x => x.ui === ui).map(lessonHTML).join("")}
+      </section>`).join("")}</div>
+  </div></section>
+
+  <section class="block tabsec" data-sec="tools" hidden><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Tools &amp; setup</span><h2>${C.tools.length} tools — install, configure, use, check, fix</h2>
+      <p class="muted small">Click a tool to open its guide. <span class="tag extra">Added</span> = extra tools beyond the framework PDF. Commands are for Ubuntu/Debian unless noted. Version numbers change — if a command fails, check the tool's official documentation.</p></div>
+    <div class="toolbar"><input id="tool-q" type="search" placeholder="Search tools…" aria-label="Search tools"></div>
+    <div class="chips" id="tool-cats"><button data-c="all" aria-pressed="true">All</button>${cats.map(c => `<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("")}</div>
+    <div id="tool-list">${C.tools.map(toolHTML).join("")}</div>
+  </div></section>
+
+  <section class="block tabsec" data-sec="problems" hidden><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Projects</span><h2>Problem statements from India</h2>
+      <p class="muted small">Pick one per team for the end-of-course project. Collect data only with permission, and never use real personal data without consent.</p></div>
+    <div class="chips" id="lvl"><button data-l="all" aria-pressed="true">All levels</button><button data-l="Beginner" aria-pressed="false">Beginner</button><button data-l="Intermediate" aria-pressed="false">Intermediate</button><button data-l="Advanced" aria-pressed="false">Advanced</button></div>
+    <div class="grid grid-2" id="plist">${C.problems.map(problemHTML).join("")}</div>
+  </div></section>
+
+  <section class="block tabsec" data-sec="about" hidden><div class="wrap">
     <div class="grid grid-2">
-      <div class="card"><h3>🎯 By the end, students can</h3><ul class="small" style="padding-left:1.2em;margin:0">${L.outcomes.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div>
-      <div class="card"><h3>⚠️ Lab rules</h3><ul class="small" style="padding-left:1.2em;margin:0">${L.rules.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div>
-    </div>
-  </div></section>
-
-  <section class="block" id="path"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Learning path</span><h2>${L.modules.length} units, from basics to projects</h2></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>#</th><th>Unit</th><th>What we cover</th><th>Practical</th></tr></thead>
-      <tbody>${L.modules.map((m, i) => `<tr><td>${i + 1}</td><td><b>${esc(m[0])}</b></td><td>${esc(m[1])}</td><td>${esc(m[2])}</td></tr>`).join("")}</tbody>
-    </table></div>
-  </div></section>
-
-  <section class="block" id="tools"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Tools</span><h2>${L.tools.length} tools — what they are for and how to start</h2>
-      <p class="muted small">Tools marked <span class="tag extra">Added</span> are extra tools beyond the framework PDF. Commands are for Ubuntu/Debian unless noted.</p></div>
-    <div class="grid grid-2 tools">${L.tools.map(t => `
-      <article class="card tool">
-        <div class="tool-head"><h3>${esc(t.name)}</h3>${t.extra ? `<span class="tag extra">Added</span>` : ""}</div>
-        <p class="small muted" style="margin:0 0 8px">${esc(t.use)} · <b>${esc(t.lic)}</b></p>
-        <ol class="small steps-ol">${t.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-        ${t.cmd ? codeBlock(t.cmd) : ""}
-      </article>`).join("")}</div>
-  </div></section>
-
-  <section class="block" id="exercises"><div class="wrap">
-    <div class="grid grid-2">
-      <div><div class="section-head"><span class="eyebrow">Practice</span><h2>Lab exercises</h2></div>
-        <ol class="ex">${L.exercises.map(e => `<li>${/^DEMO SESSION/.test(e) ? `<a href="${F}demo-cloud.html"><b>${esc(e)}</b></a>` : esc(e)}</li>`).join("")}</ol></div>
-      <div><div class="section-head"><span class="eyebrow">Build</span><h2>Mini-project ideas</h2></div>
-        <ul class="ex">${L.projects.map(e => `<li>${esc(e)}</li>`).join("")}</ul>
-        <div class="card" style="margin-top:16px">
-          <h3>📊 How every task is assessed</h3>
-          <div class="table-wrap"><table><tbody>
-            <tr><td>Working output / demo</td><td>40%</td></tr>
-            <tr><td>Documentation (README, screenshots, steps)</td><td>20%</td></tr>
-            <tr><td>Git usage (regular, meaningful commits)</td><td>15%</td></tr>
-            <tr><td>Viva — can explain what and why</td><td>15%</td></tr>
-            <tr><td>Teamwork, log book, lab discipline</td><td>10%</td></tr>
-          </tbody></table></div>
-        </div>
-      </div>
+      <div class="card"><h3>🎯 By the end, students can</h3><ul class="small" style="padding-left:1.2em;margin:0">${C.outcomes.map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+        <p class="small" style="margin-top:12px"><b>Before you start:</b> ${esc(C.prereq)}</p></div>
+      <div class="card"><h3>⚠️ Lab rules</h3><ul class="small" style="padding-left:1.2em;margin:0">${C.rules.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div>
+      <div class="card"><h3>👥 How sessions run</h3><ul class="small" style="padding-left:1.2em;margin:0">
+        <li>Teams of 3–4 from the students present; roles rotate: Driver, Navigator, Tester, Scribe.</li>
+        <li>Each team keeps one Git repository and a log book — whoever attends continues from the last commit.</li>
+        <li>Every lesson ends with the 'Check yourself' question and a commit or screenshot as evidence.</li>
+        <li>Final 3–4 sessions: team project from the Problem statements tab, with a demo day.</li></ul></div>
+      <div class="card"><h3>📊 Assessment</h3><div class="table-wrap"><table><tbody>
+        <tr><td>Lesson evidence (commits / screenshots / log book)</td><td>30%</td></tr>
+        <tr><td>Unit check questions &amp; viva</td><td>20%</td></tr>
+        <tr><td>Team project — working demo</td><td>30%</td></tr>
+        <tr><td>Project documentation (README, diagram, BOM/costs)</td><td>10%</td></tr>
+        <tr><td>Teamwork &amp; lab discipline</td><td>10%</td></tr></tbody></table></div></div>
     </div>
   </div></section>`;
 
+  // ── Progress ─────────────────────────────────────
+  const update = () => {
+    const n = lessons.filter(x => done.has(x.key)).length;
+    document.getElementById("cp-label").textContent = `Your progress: ${n} of ${lessons.length} lessons complete`;
+    document.getElementById("cp-bar").style.width = `${(n / lessons.length) * 100}%`;
+    C.units.forEach((u, ui) => {
+      const k = lessons.filter(x => x.ui === ui), d = k.filter(x => done.has(x.key)).length;
+      root.querySelectorAll(`.u-count[data-unit="${ui}"], .course-toc a[data-unit="${ui}"] .u-count`).forEach(e => (e.textContent = `${d}/${k.length}`));
+      const a = root.querySelector(`.course-toc a[data-unit="${ui}"]`); if (a) a.classList.toggle("done", d === k.length);
+    });
+    const next = lessons.find(x => !done.has(x.key));
+    const btn = document.getElementById("continue");
+    btn.textContent = n === 0 ? "▶ Start learning" : next ? `▶ Continue: Lesson ${next.key}` : "🎉 Course complete — review";
+    btn.dataset.target = next ? next.key : "1.1";
+  };
+  update();
+
+  root.addEventListener("change", (e) => {
+    const cb = e.target.closest("input[data-key]"); if (!cb) return;
+    cb.checked ? done.add(cb.dataset.key) : done.delete(cb.dataset.key);
+    cb.closest(".check").classList.toggle("on", cb.checked);
+    cb.closest(".lesson-item").classList.toggle("is-done", cb.checked);
+    store.set(KEY, [...done]); update();
+  });
+
+  // ── Tabs ─────────────────────────────────────────
+  const show = (tab) => {
+    if (!["course", "tools", "problems", "about"].includes(tab)) tab = "course";
+    root.querySelectorAll(".tabsec").forEach(s => (s.hidden = s.dataset.sec !== tab));
+    root.querySelectorAll(".course-tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+  };
+  const fromHash = () => {
+    const h = location.hash.slice(1);
+    if (h.startsWith("u-") || h.startsWith("l-")) { show("course"); return; }
+    show(h || "course");
+  };
+  window.addEventListener("hashchange", fromHash); fromHash();
+
+  document.getElementById("continue").addEventListener("click", (e) => {
+    show("course");
+    const el = document.getElementById(`l-${e.currentTarget.dataset.target.replace(".", "-")}`);
+    if (el) { el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+
+  // ── Interactions ─────────────────────────────────
   root.addEventListener("click", (e) => {
-    const b = e.target.closest(".copy"); if (!b) return;
-    const txt = b.nextElementSibling.innerText;
-    const done = () => { b.textContent = "Copied ✓"; setTimeout(() => (b.textContent = "Copy"), 1500); };
-    try { navigator.clipboard.writeText(txt).then(done, () => {}); } catch (err) { /* clipboard unavailable */ }
+    const r = e.target.closest(".reveal");
+    if (r) { const a = r.nextElementSibling; a.hidden = !a.hidden; r.textContent = a.hidden ? "Show answer" : "Hide answer"; }
+    const b = e.target.closest(".copy");
+    if (b) {
+      const txt = b.nextElementSibling.innerText;
+      try { navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied ✓"; setTimeout(() => (b.textContent = "Copy"), 1500); }, () => {}); } catch (err) { /* no clipboard */ }
+    }
+  });
+
+  let cat = "all";
+  const filterTools = () => {
+    const q = (document.getElementById("tool-q").value || "").trim().toLowerCase();
+    root.querySelectorAll(".tool-guide").forEach(t => {
+      t.style.display = (cat === "all" || t.dataset.cat === cat) && (!q || t.dataset.search.includes(q)) ? "" : "none";
+    });
+  };
+  document.getElementById("tool-q").addEventListener("input", filterTools);
+  document.getElementById("tool-cats").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-c]"); if (!b) return;
+    cat = b.dataset.c; root.querySelectorAll("#tool-cats button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); filterTools();
+  });
+  document.getElementById("lvl").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-l]"); if (!b) return;
+    root.querySelectorAll("#lvl button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    root.querySelectorAll(".problem").forEach(p => (p.style.display = b.dataset.l === "all" || p.dataset.level === b.dataset.l ? "" : "none"));
+  });
+
+  window.addEventListener("beforeprint", () => {
+    root.querySelectorAll(".tabsec").forEach(s => (s.hidden = false));
+    root.querySelectorAll("details").forEach(d => (d.open = true));
+    root.querySelectorAll(".answer").forEach(a => (a.hidden = false));
   });
 })();
