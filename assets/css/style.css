@@ -494,7 +494,7 @@ body[data-section="fablab"] .toolbar { top: 114px; }
 .fl-sec { margin: 22px 0; }
 .fl-sec h4 { font-size: 1.02rem; margin: 0 0 10px; color: var(--navy); }
 .fl-sec > p { line-height: 1.7; margin: 0 0 10px; }
-.fl-sec code, .fl-note code, .fs-do code { background: var(--navy-soft); padding: 1px 5px; border-radius: 4px; font-family: var(--mono); font-size: .86em; }
+.fl-sec :not(pre) > code, .fl-note code, .fs-do code { background: var(--navy-soft); padding: 1px 5px; border-radius: 4px; font-family: var(--mono); font-size: .86em; }
 kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-family: var(--mono); font-size: .82em; background: #fff; }
 .fl-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0; }
 .fl-terms div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
