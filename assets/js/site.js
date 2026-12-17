@@ -33,6 +33,23 @@
   ];
   const cur = (k) => (k === page ? ' aria-current="page"' : "");
 
+  // Fab Lab sub-pages
+  const FL = [
+    ["fablab/", "Overview", "fablab"],
+    ["fablab/ai.html", "🤖 AI & Generative AI", "ai"],
+    ["fablab/cyber.html", "🛡️ Cybersecurity & Network Ops", "cyber"],
+    ["fablab/iot.html", "📡 IoT & Smart Systems", "iot"],
+    ["fablab/cloud.html", "☁️ Cloud, DevOps & SE", "cloud"],
+    ["fablab/demo-cloud.html", "▶ Demo session", "fablab-demo"],
+    ["fablab/lms.html", "🏫 LMS & Lab Platform", "fablab-lms"]
+  ];
+  const lab = document.body.dataset.lab || "";
+  const curFL = (h) => {
+    const k = FL.find(x => x[0] === h)[2];
+    const on = lab ? k === lab : k === page;
+    return on ? ' aria-current="page"' : "";
+  };
+
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
@@ -54,7 +71,13 @@
             ${P.map(([h, l, k]) => `<a href="${root}${h}"${cur(k)}>${l}</a>`).join("")}
           </div>
         </div>
-        <a href="${root}fablab/"${cur("fablab")}>Fab Lab <span class="soon-badge">Soon</span></a>
+        <div class="dd${section === "fablab" ? " active" : ""}">
+          <a href="${root}fablab/" class="dd-top"${section === "fablab" ? ' aria-current="page"' : ""}>Fab Lab <span class="soon-badge">Soon</span> <span aria-hidden="true">▾</span></a>
+          <div class="dd-menu">
+            <span class="dd-label">CDIET</span>
+            ${FL.map(([h, l, k]) => `<a href="${root}${h}"${curFL(h)}>${l}</a>`).join("")}
+          </div>
+        </div>
       </nav>
     </div>`;
   document.body.prepend(header);
@@ -65,6 +88,15 @@
     sub.setAttribute("aria-label", "Placements");
     sub.innerHTML = `<div class="wrap"><span class="subnav-title">🎓 Placements · ${esc(S.placementBatch || "")} Batch</span>
       ${P.map(([h, l, k]) => `<a href="${root}${h}"${cur(k)}>${l}</a>`).join("")}</div>`;
+    header.after(sub);
+  }
+
+  if (section === "fablab") {
+    const sub = document.createElement("nav");
+    sub.className = "subnav";
+    sub.setAttribute("aria-label", "Fab Lab");
+    sub.innerHTML = `<div class="wrap"><span class="subnav-title">🔬 Fab Lab · CDIET</span>
+      ${FL.map(([h, l]) => `<a href="${root}${h}"${curFL(h)}>${l}</a>`).join("")}</div>`;
     header.after(sub);
   }
 

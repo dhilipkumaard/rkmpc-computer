@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LMS &amp; Lab Platform · Fab Lab · Computer Department</title>
+  <meta name="description" content="Technical LMS and lab platform for the Fab Lab — Moodle with programming plugins, JupyterHub, Git, CTFd, Guacamole, Proxmox and Metabase, with setup steps.">
+  <link rel="icon" href="../assets/img/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="fablab-lms" data-root="../" data-section="fablab">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><a href="../fablab/" style="color:inherit">Fab Lab</a> · CDIET · Platform</span>
+      <h1>🏫 LMS &amp; Lab Platform</h1>
+      <p class="lead">One learning system for courses, tasks, quizzes and marks — plus technical platforms where students actually code, run notebooks, practise security and use lab VMs from a browser. Everything below is free and can run on the college's own servers.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#stack">Recommended setup</a>
+        <a class="btn btn-ghost" href="#compare">Compare LMS options</a>
+        <a class="btn btn-ghost" href="#steps">Setup steps</a>
+        <a class="btn btn-ghost" href="#flow">Run a session in Moodle</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stack"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Recommended setup</span><h2>Moodle at the centre, technical tools around it</h2>
+      <p class="muted">Students log in to Moodle for every session. Moodle links out to the right technical platform for each division.</p></div>
+    <div class="stack">
+      <div class="stack-core"><b>Moodle LMS</b><span>courses · lab sheets · submissions · quizzes · grades · badges · attendance</span>
+        <div class="stack-plugins"><span>VPL — auto-graded coding labs</span><span>CodeRunner — coding quiz questions</span><span>H5P — interactive content (built in)</span></div></div>
+      <div class="stack-ring">
+        <div><b>🤖 JupyterHub</b><span>shared notebooks for the AI lab</span></div>
+        <div><b>🛡️ CTFd</b><span>cybersecurity challenges &amp; scoreboard</span></div>
+        <div><b>🧑‍💻 code-server</b><span>VS Code in the browser</span></div>
+        <div><b>🗂️ Gitea / GitLab / GitHub Classroom</b><span>team repos &amp; code review</span></div>
+        <div><b>🖥️ Apache Guacamole</b><span>open lab VMs from any browser</span></div>
+        <div><b>🧱 Proxmox VE</b><span>VMs and templates for every team</span></div>
+        <div><b>📊 Metabase</b><span>analytics on attendance &amp; progress</span></div>
+        <div><b>📡 Node-RED / ThingsBoard</b><span>IoT dashboards (IoT lab)</span></div>
+      </div>
+    </div>
+    <div class="callout tip" style="margin-top:16px"><b>Start small:</b> Week 1 — Moodle + GitHub Classroom (free, nothing to install for Git). Add JupyterHub and CTFd when the AI and Cyber labs need them. Add Proxmox + Guacamole when you have a dedicated lab server.</div>
+  </div></section>
+
+  <section class="block" id="compare"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Options</span><h2>Which LMS?</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>LMS</th><th>Best for</th><th>Technical strengths</th><th>Setup effort</th></tr></thead>
+      <tbody>
+        <tr><td><b>Moodle</b> ✅ recommended</td><td>Colleges; full course + lab management</td><td>Huge plugin directory (VPL, CodeRunner), quizzes, rubrics, badges, gradebook, LTI to connect other tools, mobile app</td><td>Medium — one Linux server</td></tr>
+        <tr><td>Open edX</td><td>MOOC-style video courses</td><td>Video + problems at large scale; installed with Tutor (Docker)</td><td>High</td></tr>
+        <tr><td>Canvas LMS (open source)</td><td>Clean modern UI</td><td>Good assignments/rubrics; open-source edition is harder to host</td><td>High</td></tr>
+        <tr><td>Chamilo</td><td>Simple, light courses</td><td>Easy UI, low server needs</td><td>Low</td></tr>
+        <tr><td>ILIAS</td><td>Structured learning paths</td><td>Strong tests and learning sequences</td><td>Medium</td></tr>
+        <tr><td>Google Classroom</td><td>Quick start, no server</td><td>Free with Google Workspace for Education; few technical features</td><td>None</td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <section class="block" id="steps"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">How to set up</span><h2>Step by step</h2>
+      <p class="muted small">Commands assume a fresh <b>Ubuntu Server 24.04 LTS</b> VM. Versions change — always check the linked official docs before installing on the college server.</p></div>
+    <div class="grid grid-2 tools">
+
+      <article class="card tool">
+        <div class="tool-head"><h3>1 · Moodle LMS</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Courses, lab sheets, submissions, quizzes, grades · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li>Install the web server, database and PHP. Current Moodle 5.x needs PHP 8.2 or newer (Moodle 5.2 needs 8.3+ — Ubuntu 24.04 ships 8.3).</li>
+          <li>Create the database and a database user.</li>
+          <li>Download the latest stable package from <b>moodle.org/downloads</b> and extract it to <code>/var/www/moodle</code>. Create the data folder <b>outside</b> the web folder.</li>
+          <li><b>Moodle 5.1+:</b> point the web server's document root to <code>/var/www/moodle/public</code> (not the main folder). Follow the Apache example in Moodle docs → Installing Moodle.</li>
+          <li>In php.ini set <code>max_input_vars = 5000</code>, restart Apache.</li>
+          <li>Open <code>http://&lt;server-ip&gt;</code> and finish the web installer (data folder <code>/var/moodledata</code>, database MariaDB).</li>
+          <li>Set up Moodle's cron to run every minute (Moodle docs → Cron).</li>
+          <li>Create categories: <i>Fab Lab → AI, Cyber, IoT, Cloud</i>. Enrol students with a CSV upload (Site administration → Users → Upload users).</li>
+        </ol>
+        <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>sudo apt install apache2 mariadb-server php libapache2-mod-php \
+  php-mysql php-xml php-mbstring php-curl php-zip php-gd php-intl php-soap
+sudo mysql -e "CREATE DATABASE moodle DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'moodleuser'@'localhost' IDENTIFIED BY 'ChangeThisPassword';
+GRANT ALL PRIVILEGES ON moodle.* TO 'moodleuser'@'localhost';"
+sudo mkdir /var/moodledata && sudo chown -R www-data:www-data /var/moodledata
+# Apache site (Moodle 5.1+):  DocumentRoot /var/www/moodle/public</code></pre></div>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>2 · Moodle plugins for technical labs</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Auto-graded coding and interactive content · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li><b>VPL – Virtual Programming Lab</b> (mod_vpl): students write, run and submit code inside Moodle; it auto-grades with test cases. Needs a separate <i>VPL Jail Server</i> to run code safely — install it on its own VM.</li>
+          <li><b>CodeRunner</b> (qtype_coderunner): quiz questions where students type a program and it is tested instantly. Uses the Jobe sandbox server.</li>
+          <li><b>H5P</b> (built into Moodle): interactive videos, drag-and-drop, flashcards — good for theory.</li>
+          <li>Install: download the ZIP from <b>moodle.org/plugins</b> (pick the version that matches your Moodle) → Site administration → Plugins → Install plugins.</li>
+          <li>Also use core features: <b>Assignment</b> (upload or URL), <b>Quiz</b>, <b>Workshop</b> (peer review), <b>Badges</b>, <b>Attendance</b> plugin, <b>Rubrics</b>.</li>
+        </ol>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>3 · JupyterHub (The Littlest JupyterHub)</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Every student gets their own Jupyter notebooks in the browser — AI lab · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li>Use a VM with enough RAM (roughly 1 GB per active student for light work; more for deep learning).</li>
+          <li>Install TLJH with the bootstrap script and choose an admin username.</li>
+          <li>Open <code>http://&lt;server-ip&gt;</code>, log in as admin, set the admin password, then Admin → Add users.</li>
+          <li>Install packages for all users with <code>sudo -E pip install …</code>.</li>
+        </ol>
+        <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>sudo apt install python3 python3-dev git curl
+curl -L https://tljh.jupyter.org/bootstrap.py | sudo -E python3 - --admin labadmin
+sudo -E pip install numpy pandas matplotlib scikit-learn</code></pre></div>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>4 · code-server (VS Code in the browser)</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Students code on the lab server from any PC or tablet · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li>Install with the official script.</li>
+          <li>Start it as a service for your user.</li>
+          <li>The password is in <code>~/.config/code-server/config.yaml</code>. Keep it on the lab network or behind HTTPS.</li>
+        </ol>
+        <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://code-server.dev/install.sh | sh
+sudo systemctl enable --now code-server@$USER
+cat ~/.config/code-server/config.yaml</code></pre></div>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>5 · Git hosting: Gitea, GitLab CE or GitHub Classroom</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Team repositories, code review, submissions · <b>Open source / free</b></p>
+        <ol class="small steps-ol">
+          <li><b>Easiest:</b> GitHub Classroom (free) — create a classroom, make an assignment from a template repo, share the invite link; each team gets its own repo.</li>
+          <li><b>Self-hosted, light:</b> Gitea runs in one container and needs little RAM.</li>
+          <li><b>Self-hosted, full DevOps:</b> GitLab CE (built-in CI/CD) — plan for about 8 GB RAM.</li>
+          <li>In Moodle, students submit the repo URL in an Assignment; teachers grade with a rubric.</li>
+        </ol>
+        <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>docker run -d --name gitea -p 3001:3000 -p 2222:22 \
+  -v gitea-data:/data --restart always gitea/gitea:latest
+# open http://&lt;server-ip&gt;:3001 and finish the setup page</code></pre></div>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>6 · CTFd (Capture The Flag)</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Cyber challenges, hints, live scoreboard · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li>Clone CTFd and start it with Docker Compose.</li>
+          <li>Open the site and complete the setup (event name, admin account).</li>
+          <li>Admin → Challenges → add challenges (e.g. decode this Base64, find the open port, read this PCAP).</li>
+          <li>Run a 1-hour CTF at the end of each Cyber unit.</li>
+        </ol>
+        <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/CTFd/CTFd.git
+cd CTFd
+docker compose up -d</code></pre></div>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>7 · Apache Guacamole</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Open lab VMs (SSH, RDP, VNC) inside a browser — no software on student PCs · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li>Deploy with the official Docker images (<code>guacamole/guacd</code> + <code>guacamole/guacamole</code> + a database) — follow the Guacamole manual, "Installing Guacamole with Docker".</li>
+          <li>Log in as admin, change the default password at once.</li>
+          <li>Add a Connection for each team VM (protocol SSH or RDP, VM IP).</li>
+          <li>Give each student access only to their team's connection.</li>
+        </ol>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>8 · Proxmox VE</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Virtual machines for all four divisions on one server · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li>Install the Proxmox VE ISO on the lab server; open <code>https://&lt;server-ip&gt;:8006</code>.</li>
+          <li>Build one clean VM per division (Ubuntu for Cloud, Kali for Cyber, etc.) → Convert to template.</li>
+          <li>Create a Linked Clone for each team before the session; roll back with snapshots after it.</li>
+          <li>Put Cyber VMs on a separate isolated bridge with no route to the college network.</li>
+        </ol>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>9 · Metabase</h3></div>
+        <p class="small muted" style="margin:0 0 8px">Dashboards: attendance, submissions, quiz scores · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li>Run with Docker and open <code>http://&lt;server-ip&gt;:3000</code> (change the port if another tool uses 3000).</li>
+          <li>Connect it to a <b>read-only copy</b> or reporting user of the Moodle database.</li>
+          <li>Build questions: submissions per team per week, average quiz score per unit, attendance trend.</li>
+        </ol>
+        <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>docker run -d -p 3002:3000 --name metabase metabase/metabase</code></pre></div>
+      </article>
+
+      <article class="card tool">
+        <div class="tool-head"><h3>10 · Open edX (optional)</h3></div>
+        <p class="small muted" style="margin:0 0 8px">For self-paced video courses later · <b>Open source</b></p>
+        <ol class="small steps-ol">
+          <li>Install Tutor, the official Docker-based distribution.</li>
+          <li>Run the interactive launch; it asks for the site name and sets everything up.</li>
+          <li>Needs a strong server — use only if you plan MOOC-style courses.</li>
+        </ol>
+        <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>pip install "tutor[full]"
+tutor local launch</code></pre></div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="block" id="flow"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">In practice</span><h2>How one Fab Lab session runs in Moodle</h2></div>
+    <ol class="steps">
+      <li><h3>Before</h3><p class="small muted">Teacher publishes the <b>Lab sheet</b> (Moodle Page) and resets team VMs from the Proxmox template.</p></li>
+      <li><h3>Start</h3><p class="small muted">Students mark <b>Attendance</b>, form teams of 3–4 from whoever is present, and open the tool (JupyterHub / code-server / Guacamole).</p></li>
+      <li><h3>Do</h3><p class="small muted">Follow the steps; commit to the team repo at each checkpoint; teacher checks progress from the repo.</p></li>
+      <li><h3>Submit &amp; check</h3><p class="small muted"><b>Assignment</b> (repo link + screenshot), 5-question <b>Quiz</b>, quick <b>Feedback</b>. Marks go to the gradebook by rubric.</p></li>
+    </ol>
+    <div class="table-wrap" style="margin-top:18px"><table>
+      <thead><tr><th>Moodle course structure (per division)</th><th>Inside each unit</th></tr></thead>
+      <tbody><tr>
+        <td>Course: <i>Fab Lab — Cloud, DevOps &amp; SE</i><br>Sections: Unit 1 … Unit 9 + Projects + Resources</td>
+        <td>📄 Lab sheet (Page) · 🎥 short demo video (H5P) · 🧪 Lab task (VPL or Assignment) · ❓ Quiz (CodeRunner / MCQ) · 🏅 Badge on completion</td>
+      </tr></tbody></table></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Hardware</span><h2>Rough server plan (one Proxmox server)</h2>
+      <p class="muted small">A starting guide only — measure real usage and adjust.</p></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>VM</th><th>Runs</th><th>RAM (approx.)</th></tr></thead>
+      <tbody>
+        <tr><td>LMS</td><td>Moodle + MariaDB</td><td>4 GB</td></tr>
+        <tr><td>Code runner</td><td>VPL Jail / Jobe sandbox</td><td>2–4 GB</td></tr>
+        <tr><td>AI</td><td>JupyterHub (+ Ollama for small models)</td><td>8–16 GB</td></tr>
+        <tr><td>DevOps</td><td>Gitea + CI runner, code-server</td><td>4 GB</td></tr>
+        <tr><td>Cyber</td><td>Wazuh + CTFd (isolated network)</td><td>8 GB</td></tr>
+        <tr><td>Access</td><td>Guacamole + Metabase</td><td>2–4 GB</td></tr>
+        <tr><td colspan="2"><b>Total</b> — a server with 32–64 GB RAM, 8+ cores, SSD storage</td><td><b>28–40 GB</b></td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/facts.js"></script>
+  <script>
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".copy"); if (!b) return;
+      const txt = b.nextElementSibling.innerText;
+      try { navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied ✓"; setTimeout(() => (b.textContent = "Copy"), 1500); }, () => {}); } catch (err) {}
+    });
+  </script>
+</body>
+</html>

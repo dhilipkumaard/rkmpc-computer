@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Session: Code → Container → Pipeline · Cloud &amp; DevOps Lab · Fab Lab</title>
+  <meta name="description" content="Fab Lab demo session for the Cloud, DevOps & Software Engineering division: build a Node.js API, containerise it with Docker and add a GitHub Actions CI pipeline.">
+  <link rel="icon" href="../assets/img/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="fablab-demo" data-root="../" data-section="fablab">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><a href="../fablab/cloud.html" style="color:inherit">☁️ Cloud, DevOps &amp; Software Engineering</a> · Demo session</span>
+      <h1>From Code → Container → Pipeline</h1>
+      <p class="lead">In one forenoon session, each team writes a small Node.js API, tests it, packs it into a Docker container, pushes it to GitHub and gets a CI pipeline that tests and builds it automatically on every push — exactly how software teams work in industry.</p>
+      <div class="meta-row">
+        <span>⏱️ ~3 h 25 min</span><span>👥 Teams of 3–4</span><span>📶 Internet needed</span><span>🎓 Level: beginner</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block"><div class="wrap">
+    <div class="flow5">
+      <div><b>1</b>Write code<span>Node.js API + tests</span></div>
+      <div><b>2</b>Git<span>commit history</span></div>
+      <div><b>3</b>Docker<span>image + container</span></div>
+      <div><b>4</b>GitHub<span>shared repo</span></div>
+      <div><b>5</b>GitHub Actions<span>auto test + build ✅</span></div>
+    </div>
+    <div class="grid grid-2" style="margin-top:18px">
+      <div class="card"><h3>🎯 Learning outcomes</h3><ul class="small" style="padding-left:1.2em;margin:0">
+        <li>Create a REST API with Node.js and Express and test it automatically.</li>
+        <li>Use Git to record work in small, meaningful commits.</li>
+        <li>Write a Dockerfile, build an image and run it as a container.</li>
+        <li>Explain the difference between an image and a container.</li>
+        <li>Set up a CI pipeline that runs tests and builds the image on every push.</li>
+        <li>Read a failed pipeline, find the cause and fix it.</li></ul></div>
+      <div class="card"><h3>🧰 Ready before the session (teacher)</h3><ul class="small" style="padding-left:1.2em;margin:0">
+        <li>One Ubuntu VM per team (VirtualBox or Proxmox clone) with <b>Git</b>, <b>Docker</b> and <b>Node.js LTS</b> installed — see the <a href="../fablab/cloud.html#tools">tool steps</a>.</li>
+        <li>Every student has a free <b>GitHub</b> account (create them in the previous session).</li>
+        <li>Pre-download the base image to save time: <code>docker pull node:24-alpine</code></li>
+        <li>Moodle: publish this lab sheet, an Assignment (repo link) and the quiz.</li>
+        <li>Team roles (rotate every part): <b>Driver</b> types · <b>Navigator</b> reads steps · <b>Tester</b> checks output · <b>Scribe</b> notes &amp; screenshots.</li></ul></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Plan</span><h2>Session plan</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Start</td><td>Attendance, form teams from students present, assign roles, explain today's goal</td><td>15 min</td></tr>
+        <tr><td>Concept</td><td>What is a container? What is CI/CD? (use the 5-step picture above)</td><td>20 min</td></tr>
+        <tr><td>A</td><td>Project folder + Git</td><td>15 min</td></tr>
+        <tr><td>B</td><td>Write the API and its tests</td><td>35 min</td></tr>
+        <tr><td>C</td><td>Dockerfile → image → container</td><td>35 min</td></tr>
+        <tr><td>—</td><td>Short break (as per timetable)</td><td>—</td></tr>
+        <tr><td>D</td><td>Push to GitHub</td><td>15 min</td></tr>
+        <tr><td>E</td><td>CI pipeline with GitHub Actions — break it, then fix it</td><td>35 min</td></tr>
+        <tr><td>Wrap-up</td><td>Team demos, viva questions, Moodle submission + quiz</td><td>25 min</td></tr>
+      </tbody></table></div>
+  </div></section>
+
+  <section class="block lesson"><div class="wrap" style="max-width:920px">
+
+    <h2 id="a"><span class="part">A</span> Create the project and start Git</h2>
+    <p>Open a terminal on your team VM. Check the tools are installed, then create the project.</p>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>git --version && docker --version && node -v && npm -v
+
+mkdir fablab-api && cd fablab-api
+git init -b main
+git config user.name "Team Name"
+git config user.email "team-email@example.com"
+npm init -y
+npm install express
+echo "node_modules/" &gt; .gitignore</code></pre></div>
+    <p class="small"><b>What happened?</b> <code>git init</code> started tracking this folder. <code>npm init</code> created <code>package.json</code> (the project's ID card). <code>npm install express</code> downloaded the web framework into <code>node_modules</code> and recorded it in <code>package-lock.json</code>. We never commit <code>node_modules</code> — it can be re-downloaded any time.</p>
+
+    <h2 id="b"><span class="part">B</span> Write a small API and test it</h2>
+    <p>We keep the <b>logic</b> (<code>app.js</code>) separate from the <b>server</b> (<code>server.js</code>) so the logic can be tested without starting a server.</p>
+    <p class="file">📄 app.js</p>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>// app.js — the logic we can test
+function greet(name = "Fab Lab") {
+  return { message: `Hello, ${name}!`, college: "RKM Polytechnic College" };
+}
+
+module.exports = { greet };</code></pre></div>
+    <p class="file">📄 server.js</p>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>// server.js — the web server
+const express = require("express");
+const { greet } = require("./app");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.get("/", (req, res) =&gt; res.json(greet(req.query.name)));
+app.get("/health", (req, res) =&gt; res.json({ status: "ok" }));
+
+app.listen(PORT, () =&gt; console.log(`API running on port ${PORT}`));</code></pre></div>
+    <p class="file">📄 test/app.test.js</p>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>// Uses Node's built-in test runner — nothing extra to install
+const test = require("node:test");
+const assert = require("node:assert");
+const { greet } = require("../app");
+
+test("uses the default name", () =&gt; {
+  assert.strictEqual(greet().message, "Hello, Fab Lab!");
+});
+
+test("uses the given name", () =&gt; {
+  assert.strictEqual(greet("Priya").message, "Hello, Priya!");
+});</code></pre></div>
+    <p>Add the start and test commands, then run everything:</p>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>mkdir -p test   # create the folder first if your editor didn't
+npm pkg set scripts.start="node server.js" scripts.test="node --test"
+
+npm test                     # both tests should pass
+npm start                    # leave running; open a 2nd terminal:
+curl http://localhost:3000/
+curl "http://localhost:3000/?name=Ravi"
+curl http://localhost:3000/health
+# stop the server with Ctrl + C, then save your work:
+git add .
+git commit -m "Add greet API with tests"</code></pre></div>
+    <div class="checkpoint">✅ <b>Checkpoint B</b> — <code>npm test</code> shows <b>pass 2, fail 0</b>; <code>curl "http://localhost:3000/?name=Ravi"</code> returns <code>{"message":"Hello, Ravi!",...}</code>; <code>git log --oneline</code> shows your commit. <b>Show the teacher.</b></div>
+
+    <h2 id="c"><span class="part">C</span> Put it in a Docker container</h2>
+    <p>A <b>Dockerfile</b> is a recipe. Docker follows it to build an <b>image</b> (a packed, ready-to-run copy of the app with Node.js inside). Running an image gives a <b>container</b>. Same image → runs the same on any machine.</p>
+    <p class="file">📄 Dockerfile</p>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code># 1. Start from a small official Node.js image
+FROM node:24-alpine
+# 2. Work inside /app in the container
+WORKDIR /app
+# 3. Copy only the package files first (faster rebuilds)
+COPY package*.json ./
+# 4. Install only production dependencies, exactly as locked
+RUN npm ci --omit=dev
+# 5. Copy the rest of the code
+COPY . .
+# 6. Document the port and run as a normal (non-root) user
+EXPOSE 3000
+USER node
+CMD ["node", "server.js"]</code></pre></div>
+    <p class="file">📄 .dockerignore</p>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>node_modules
+.git
+test</code></pre></div>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>docker build -t fablab-api:1.0 .          # build the image
+docker images                              # see it in the list
+docker run -d --name api -p 8080:3000 fablab-api:1.0
+docker ps                                  # is it running?
+curl http://localhost:8080/health
+docker logs api                            # see "API running on port 3000"
+
+# clean up and commit
+docker stop api && docker rm api
+git add . && git commit -m "Add Dockerfile"</code></pre></div>
+    <p class="small"><b>-p 8080:3000</b> means: requests to port <b>8080 on the VM</b> go to port <b>3000 inside the container</b>. Like a hotel reception forwarding calls to room 3000.</p>
+    <div class="checkpoint">✅ <b>Checkpoint C</b> — <code>docker ps</code> showed the container <i>Up</i>, and <code>curl http://localhost:8080/health</code> returned <code>{"status":"ok"}</code>. Scribe takes a screenshot.</div>
+
+    <h2 id="d"><span class="part">D</span> Push to GitHub</h2>
+    <ol>
+      <li>On github.com click <b>New repository</b> → name <code>fablab-api-team&lt;N&gt;</code> → Public → <b>do not</b> add a README → Create.</li>
+      <li>Connect and push (when Git asks for a password, use a <b>personal access token</b>, or log in once with GitHub CLI <code>gh auth login</code>):</li>
+    </ol>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>git remote add origin https://github.com/&lt;your-username&gt;/fablab-api-team&lt;N&gt;.git
+git push -u origin main</code></pre></div>
+    <div class="checkpoint">✅ <b>Checkpoint D</b> — refresh the GitHub page: you see your files and 2 commits.</div>
+
+    <h2 id="e"><span class="part">E</span> Add a CI pipeline with GitHub Actions</h2>
+    <p><b>CI (Continuous Integration)</b> = every time someone pushes code, a robot server downloads it, runs the tests and builds the image. If anything breaks, the team knows within minutes.</p>
+    <p class="file">📄 .github/workflows/ci.yml</p>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build Docker image
+        run: docker build -t fablab-api:${{ github.sha }} .</code></pre></div>
+    <div class="codebox"><button class="copy" type="button">Copy</button><pre><code>mkdir -p .github/workflows
+# create ci.yml with the content above, then:
+git add . && git commit -m "Add CI pipeline" && git push</code></pre></div>
+    <p>Open your repo → <b>Actions</b> tab → watch the run. Each step turns ✅ green.</p>
+    <h3>Now break it on purpose 🔨</h3>
+    <ol>
+      <li>In <code>app.js</code> change <code>Hello</code> to <code>Hi</code>. Commit and push.</li>
+      <li>The Actions run turns ❌ red at <b>Run tests</b>. Click it and read the error: expected <i>"Hello, Fab Lab!"</i>, got <i>"Hi, Fab Lab!"</i>.</li>
+      <li>Notice the <b>Build Docker image</b> step was skipped — broken code never gets packaged. That is the whole point of CI.</li>
+      <li>Change it back, push again → ✅ green.</li>
+    </ol>
+    <div class="checkpoint">✅ <b>Checkpoint E</b> — your Actions tab shows one ❌ red run followed by a ✅ green run. Screenshot both.</div>
+
+    <h2 id="stretch"><span class="part">★</span> Stretch tasks (fast teams)</h2>
+    <ul>
+      <li><b>New endpoint:</b> add <code>GET /time</code> that returns the server time, with a test. Push and watch CI.</li>
+      <li><b>Branch + pull request:</b> make the change on a branch, open a PR, let CI run on the PR, then merge.</li>
+      <li><b>Docker Compose + Nginx:</b> run the API behind an Nginx reverse proxy with one <code>docker compose up</code>.</li>
+      <li><b>Kubernetes:</b> load the image into k3s and run 3 replicas (see the <a href="../fablab/cloud.html#tools">k3s steps</a>).</li>
+    </ul>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="grid grid-2">
+      <div>
+        <div class="section-head"><span class="eyebrow">If something goes wrong</span><h2>Troubleshooting</h2></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>You see</th><th>Do this</th></tr></thead>
+          <tbody>
+            <tr><td><code>permission denied … docker.sock</code></td><td><code>sudo usermod -aG docker $USER</code>, then log out and log in again.</td></tr>
+            <tr><td><code>EADDRINUSE</code> / port is already allocated</td><td>Something already uses that port. Stop the old server (Ctrl + C) or <code>docker rm -f api</code>, or use another port like <code>-p 8081:3000</code>.</td></tr>
+            <tr><td><code>npm ci</code> fails: no package-lock.json</td><td>Run <code>npm install</code> once locally and commit <code>package-lock.json</code>.</td></tr>
+            <tr><td><code>Cannot find module 'express'</code></td><td>Run <code>npm install</code> in the project folder.</td></tr>
+            <tr><td>Git push asks for a password and fails</td><td>GitHub doesn't accept account passwords — use a personal access token or <code>gh auth login</code>.</td></tr>
+            <tr><td>Actions run doesn't start</td><td>Check the file path is exactly <code>.github/workflows/ci.yml</code> and the YAML indentation uses spaces.</td></tr>
+            <tr><td>Container exits immediately</td><td><code>docker logs api</code> shows the error — usually a typo in <code>server.js</code>.</td></tr>
+          </tbody></table></div>
+      </div>
+      <div>
+        <div class="section-head"><span class="eyebrow">Check understanding</span><h2>Viva questions</h2></div>
+        <details class="qa"><summary>What is the difference between an image and a container?</summary><div class="ans"><p>An image is the packed recipe result — read-only, like a class or a template. A container is a running copy of that image, like an object made from a class. One image can run many containers.</p></div></details>
+        <details class="qa"><summary>Why do we copy package.json before the rest of the code in the Dockerfile?</summary><div class="ans"><p>Docker caches each step. If only our code changes, the npm install layer is reused, so rebuilds are much faster.</p></div></details>
+        <details class="qa"><summary>What does -p 8080:3000 mean?</summary><div class="ans"><p>Traffic to port 8080 on the host goes to port 3000 inside the container.</p></div></details>
+        <details class="qa"><summary>Why don't we commit node_modules?</summary><div class="ans"><p>It is large and can be rebuilt exactly from package-lock.json with npm ci.</p></div></details>
+        <details class="qa"><summary>What is CI and why is it useful?</summary><div class="ans"><p>Continuous Integration automatically tests and builds the code on every push, so mistakes are found within minutes and broken code is not packaged or deployed.</p></div></details>
+        <details class="qa"><summary>Why did the Docker build step not run when the test failed?</summary><div class="ans"><p>Steps run in order and the job stops at the first failure — a failed test blocks the build.</p></div></details>
+        <details class="qa"><summary>Why run the container as USER node?</summary><div class="ans"><p>Least privilege — if the app is attacked, the attacker doesn't get root inside the container.</p></div></details>
+        <details class="qa"><summary>npm install vs npm ci?</summary><div class="ans"><p>npm install can update the lock file; npm ci installs exactly what package-lock.json says — repeatable, which is what CI and Docker builds need.</p></div></details>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>📤 Submit in Moodle</h3>
+        <ol class="small" style="padding-left:1.2em;margin:0">
+          <li>GitHub repo link (public).</li>
+          <li>Screenshots: Checkpoint C (curl output) and Checkpoint E (red run + green run).</li>
+          <li>README.md in the repo with: what the API does, how to run it with and without Docker, and each member's role.</li>
+          <li>Each student: the 5-question Moodle quiz on today's session.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>📊 Marking rubric (20 marks)</h3>
+        <div class="table-wrap"><table><tbody>
+          <tr><td>API works and both tests pass</td><td>4</td></tr>
+          <tr><td>Dockerfile builds; container runs and answers /health</td><td>4</td></tr>
+          <tr><td>CI pipeline: green run + evidence of a fixed red run</td><td>4</td></tr>
+          <tr><td>Git: at least 4 meaningful commits</td><td>3</td></tr>
+          <tr><td>README and screenshots</td><td>2</td></tr>
+          <tr><td>Viva — each member explains one part</td><td>3</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+    <div class="callout tip" style="margin-top:16px"><b>Teacher tip:</b> with only part of the class present each session, keep the same repo per team — whoever attends continues from the last commit, and the commit history shows who did what.</div>
+  </div></section>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/facts.js"></script>
+  <script>
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".copy"); if (!b) return;
+      const txt = b.nextElementSibling.innerText;
+      try { navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied ✓"; setTimeout(() => (b.textContent = "Copy"), 1500); }, () => {}); } catch (err) {}
+    });
+  </script>
+</body>
+</html>
