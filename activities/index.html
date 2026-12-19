@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Department Activities · Computer Department · RKM Polytechnic College</title>
+  <meta name="description" content="Guest lectures, industrial visits, prizes, paper presentations and placement activities of the Department of Computer Engineering.">
+  <link rel="icon" href="../assets/img/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="activities" data-root="../">
+  <section class="hero hero-sm">
+    <div class="wrap">
+      <span class="eyebrow">Department of Computer Engineering</span>
+      <h1>Department Activities</h1>
+      <p class="lead">Guest lectures, industrial visits, project reviews, prizes, paper presentations and placement activities of our department.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap" id="acts">
+      <div class="act-tools">
+        <input type="search" id="act-q" placeholder="🔍 Search activities…" aria-label="Search activities">
+        <select id="act-year" aria-label="Academic year"></select>
+      </div>
+      <div class="chips" id="act-cats" role="group" aria-label="Filter by type"></div>
+      <div id="act-stats" class="act-stats"></div>
+      <div id="act-list" class="act-grid"><p class="muted">Loading activities…</p></div>
+    </div>
+  </section>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/facts.js"></script>
+  <script src="../assets/js/act-config.js"></script>
+  <script src="../assets/js/act-core.js"></script>
+  <script src="activities.js"></script>
+</body>
+</html>

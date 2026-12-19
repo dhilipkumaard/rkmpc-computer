@@ -13,6 +13,26 @@ The Computer Department website (plain HTML, CSS and JavaScript, no build step).
 | `placements/networking.html` | `/placements/networking` | Networking interview Q&A |
 | `placements/glossary.html` | `/placements/glossary` | Glossary |
 | `placements/quiz.html` | `/placements/quiz` | Practice quiz |
+| `activities/index.html` | `/activities` | Public list of department activities (filter by type, year, search) |
+| `activities/view.html` | `/activities/view?id=…` | One activity: details, photos, prize winners (name + class only) |
+| `staff/index.html` | `/staff` | Staff login: submit activities, approve, reports, staff list |
+| `staff/report.html` | `/staff/report?…` | Printable A4 report (Save as PDF) — staff only |
+| `fablab/…` | `/fablab` | Fab Lab (CDIET) courses |
+
+## Activities system
+Activities are entered once through the staff form and appear on the website after an admin approves them.
+Data, photos and logins live in a free **Supabase** database — see **`setup/SETUP.md`** for the one-time setup.
+
+| File | Purpose |
+|---|---|
+| `assets/js/act-config.js` | Supabase URL + publishable key, list of activity types |
+| `assets/js/act-core.js` | Shared helpers (dates, cards, public reads) |
+| `activities/*.js` | Public pages |
+| `staff/staff.js`, `staff/common.js` | Staff app (login, form, review, lists, staff) |
+| `staff/reports.js`, `staff/report.*` | Excel, PowerPoint and printable PDF reports |
+| `setup/supabase-setup.sql` | Database tables, security rules, storage (run once in Supabase) |
+| `assets/vendor/` | supabase-js 2.120.1, SheetJS 0.18.5 (mini), PptxGenJS 4.0.1 — served locally |
+| `.github/workflows/keep-activities-awake.yml` | Pings the database every 3 days so the free project does not pause |
 
 Old links (`/prepare`, `/drives`, `/networking`, `/glossary`, `/quiz`) redirect to the new `/placements/...` addresses (see `vercel.json`).
 

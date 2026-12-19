@@ -1,0 +1,26 @@
+# Free Supabase projects pause after about a week with too little activity.
+# This job makes one small read every 3 days so the Activities database stays awake.
+# It reads the public URL and publishable key from assets/js/act-config.js (no secrets needed).
+name: Keep activities database awake
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ping the public activities list
+        run: |
+          URL=$(grep -oP '^\s*url:\s*"\K[^"]*' assets/js/act-config.js | head -1)
+          KEY=$(grep -oP '^\s*anonKey:\s*"\K[^"]*' assets/js/act-config.js | head -1)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Activities database not connected yet — nothing to do."; exit 0; fi
+          if [[ "$KEY" == sb_* ]]; then
+            curl -fsS "$URL/rest/v1/public_activities?select=id&limit=1" -H "apikey: $KEY"
+          else
+            curl -fsS "$URL/rest/v1/public_activities?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
+          fi
+          echo; echo "Database is awake."

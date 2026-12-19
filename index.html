@@ -37,6 +37,17 @@
     </div>
   </section>
 
+  <section class="block" id="recent-acts" hidden>
+    <div class="wrap">
+      <div class="section-head section-head-row">
+        <div><span class="eyebrow">Activities</span>
+        <h2>Recent department activities</h2></div>
+        <a class="btn btn-ghost" href="activities/">See all activities →</a>
+      </div>
+      <div class="act-grid" id="recent-list"></div>
+    </div>
+  </section>
+
   <section class="block">
     <div class="wrap">
       <div class="section-head">
@@ -44,13 +55,14 @@
         <h2>Department sections</h2>
       </div>
       <div class="grid grid-3">
+        <a class="card learn" href="activities/"><span class="big">📸</span><h3>Activities</h3><p class="small muted">Guest lectures, industrial visits, prizes, paper presentations and more.</p></a>
         <a class="card learn" href="placements/"><span class="big">🎓</span><h3>Placements</h3><p class="small muted">2027 batch drives, results and the placement checklist.</p></a>
         <a class="card learn" href="placements/prepare.html"><span class="big">📚</span><h3>Preparation Guide</h3><p class="small muted">33 easy-English modules for the SOC &amp; NOC Analyst interview.</p></a>
         <a class="card learn" href="placements/networking.html"><span class="big">🌐</span><h3>Networking Q&amp;A</h3><p class="small muted">80+ networking interview questions with simple answers.</p></a>
         <a class="card learn" href="placements/glossary.html"><span class="big">📖</span><h3>Glossary</h3><p class="small muted">200+ networking, cybersecurity and ethical hacking terms.</p></a>
         <a class="card learn" href="placements/quiz.html"><span class="big">✅</span><h3>Practice Quiz</h3><p class="small muted">Test yourself with shuffled questions and explanations.</p></a>
         <a class="card learn" href="fablab/"><span class="big">🔬</span><h3>Fab Lab</h3><p class="small muted">Four online courses — AI, Cybersecurity, IoT and Cloud/DevOps — with lessons, tool guides and India-based projects.</p></a>
-        <div class="card soon"><span class="big">🛠️</span><h3>Coming soon</h3><p class="small muted">About the department · Faculty · Labs · Academics · Student activities.</p></div>
+        <div class="card soon"><span class="big">🛠️</span><h3>Coming soon</h3><p class="small muted">About the department · Faculty · Labs · Academics.</p></div>
       </div>
       <div class="fact-strip" id="fact-strip" role="button" tabindex="0" style="margin-top:16px"></div>
     </div>
@@ -59,6 +71,20 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/site.js"></script>
   <script src="assets/js/facts.js"></script>
+  <script src="assets/js/act-config.js"></script>
+  <script src="assets/js/act-core.js"></script>
+  <script>
+    // Recent activities (shown only once the activities system is connected and has entries)
+    (async () => {
+      if (!ACT.ready) return;
+      try {
+        const rows = await ACT.publicGet("public_activities", "select=id,title,category,date_from,date_to,venue,photos&order=date_from.desc&limit=3");
+        if (!rows.length) return;
+        document.getElementById("recent-list").innerHTML = rows.map(a => ACT.card(a, "")).join("");
+        document.getElementById("recent-acts").hidden = false;
+      } catch (e) { /* section stays hidden */ }
+    })();
+  </script>
   <script>
     (function () {
       // Next drive

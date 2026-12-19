@@ -63,6 +63,7 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav">
         <a href="${root || "./"}"${cur("home")}>Home</a>
+        <a href="${root}activities/"${cur("activities")}>Activities</a>
         <div class="dd${section === "placements" ? " active" : ""}">
           <a href="${root}placements/" class="dd-top"${section === "placements" ? ' aria-current="page"' : ""}>Placements <span aria-hidden="true">▾</span></a>
           <div class="dd-menu">
@@ -118,7 +119,8 @@
       <div>
         Placement cell: <a href="mailto:${S.placementEmail}">${S.placementEmail}</a><br>
         HOD, Computer Engineering: <a href="mailto:${S.hodEmail}">${S.hodEmail}</a><br>
-        <a href="${S.website}" target="_blank" rel="noopener">${(S.website || "").replace("https://", "")}</a>
+        <a href="${S.website}" target="_blank" rel="noopener">${(S.website || "").replace("https://", "")}</a><br>
+        <a class="staff-link" href="${root}staff/">Staff login</a>
       </div>
     </div>`;
   document.body.append(footer);
