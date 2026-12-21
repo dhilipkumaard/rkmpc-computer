@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us · Computer Department · RKM Polytechnic College</title>
+  <meta name="description" content="About the Department of Computer Engineering, Ramakrishna Mission Polytechnic College — coming soon.">
+  <link rel="icon" href="../assets/img/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="about" data-root="../">
+  <section class="hero hero-sm">
+    <div class="wrap">
+      <span class="eyebrow">Department of Computer Engineering</span>
+      <h1>About us <span class="soon-badge" style="font-size:.9rem">Coming soon</span></h1>
+      <p class="lead">We are preparing this page. Soon you will find everything about our department here.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <div class="card soon"><span class="big">🏛️</span><h3>The department</h3><p class="small muted">Our history, vision and mission.</p></div>
+        <div class="card soon"><span class="big">👩‍🏫</span><h3>Faculty</h3><p class="small muted">Our teachers and their areas of expertise.</p></div>
+        <div class="card soon"><span class="big">🖥️</span><h3>Labs &amp; facilities</h3><p class="small muted">Computer labs, Fab Lab (CDIET) and equipment.</p></div>
+        <div class="card soon"><span class="big">📚</span><h3>Academics</h3><p class="small muted">Diploma programme, syllabus and outcomes.</p></div>
+        <div class="card soon"><span class="big">🏆</span><h3>Achievements</h3><p class="small muted">Results, prizes and placements of our students.</p></div>
+        <div class="card soon"><span class="big">📞</span><h3>Contact</h3><p class="small muted" id="about-contact">How to reach the department.</p></div>
+      </div>
+      <p class="muted" style="margin-top:22px">Meanwhile, see our <a href="../activities/">Activities</a>, <a href="../placements/">Placements</a> and <a href="../fablab/">Fab Lab</a> pages.</p>
+    </div>
+  </section>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/facts.js"></script>
+  <script>
+    if (window.SITE && SITE.hodEmail) document.getElementById("about-contact").innerHTML = 'For now, email the HOD: <a href="mailto:' + SITE.hodEmail + '">' + SITE.hodEmail + '</a>';
+  </script>
+</body>
+</html>
