@@ -1071,3 +1071,11 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .lk-2col > div { border: 2px solid var(--nc); border-radius: 12px; padding: 10px 12px; background: color-mix(in srgb, var(--nc) 7%, #fff); min-width: 0; }
 .lk-2col b { color: var(--nc); display: block; margin-bottom: 4px; } .lk-2col ul { margin: 0; padding-left: 18px; } .lk-2col li { font-size: .88rem; }
 @media (max-width: 480px) { .lk-2col { grid-template-columns: 1fr; } }
+
+/* IoT U2 PWM duty bars */
+.lk-duty { display: grid; gap: 6px; }
+.lk-duty > div { display: grid; grid-template-columns: 110px 1fr 44px; gap: 8px; align-items: center; }
+.lk-duty code { font-size: .82rem; } .lk-duty b { text-align: right; font-size: .88rem; }
+.lk-duty .pb { height: 14px; background: #e2e8f0; border-radius: 7px; overflow: hidden; }
+.lk-duty .pb em { display: block; height: 100%; background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+@media (max-width: 480px) { .lk-duty > div { grid-template-columns: 90px 1fr 40px; } }
