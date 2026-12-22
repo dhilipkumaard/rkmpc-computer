@@ -955,3 +955,11 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .lk-tbars div { grid-template-columns: 110px 1fr 56px !important; }
 .lk-tbars span { font-family: var(--mono); }
 .lk-tbars i { background: linear-gradient(90deg, #6d28d9, #db2777) !important; }
+
+/* ── AI Unit 5 visuals ── */
+.lk-pb { display: grid; gap: 6px; margin-bottom: 10px; }
+.lk-pb label { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; font-size: .86rem; font-weight: 650; }
+.lk-pb input { font: inherit; font-weight: 400; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; min-width: 0; }
+@media (max-width: 560px) { .lk-pb label { grid-template-columns: 1fr; gap: 2px; } }
+.lk-pp pre { margin: 0; background: #111827; color: #e5e7eb; border-radius: 0 0 10px 10px; padding: 10px 12px; font-size: .82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lk-pp .small { margin-top: 8px; }
