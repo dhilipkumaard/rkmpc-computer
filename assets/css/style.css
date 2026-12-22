@@ -939,3 +939,19 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .lk-nrows span { font-family: var(--mono); display: inline-block; min-width: 34px; }
 .lk-meter { height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 8px; }
 .lk-meter i { display: block; height: 100%; transition: width .4s, background .4s; }
+
+/* ── AI Unit 4 visuals ── */
+.lk-tok { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.lk-tok span { font-family: var(--mono); font-size: .95rem; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--nc) 15%, #fff); border: 2px solid var(--nc); white-space: pre; }
+.fx.in .lk-tok span { animation: fl-pop .35s both; }
+.fx.in .lk-tok span:nth-child(2) { animation-delay: .1s } .fx.in .lk-tok span:nth-child(3) { animation-delay: .2s } .fx.in .lk-tok span:nth-child(4) { animation-delay: .3s }
+.fx.in .lk-tok span:nth-child(5) { animation-delay: .4s } .fx.in .lk-tok span:nth-child(6) { animation-delay: .5s } .fx.in .lk-tok span:nth-child(7) { animation-delay: .6s } .fx.in .lk-tok span:nth-child(8) { animation-delay: .7s }
+.lk-json { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lk-json > div { min-width: 0; }
+.lk-json pre { margin: 0; background: #111827; color: #e5e7eb; border-radius: 0 0 10px 10px; padding: 10px 12px; font-size: .82rem; overflow-x: auto; }
+.lk-json pre b { color: #fbbf24; }
+.lk-json-h { margin: 0; background: var(--nc); color: #fff; font-size: .78rem; font-weight: 700; padding: 6px 10px; border-radius: 10px 10px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .lk-json { grid-template-columns: 1fr; } }
+.lk-tbars div { grid-template-columns: 110px 1fr 56px !important; }
+.lk-tbars span { font-family: var(--mono); }
+.lk-tbars i { background: linear-gradient(90deg, #6d28d9, #db2777) !important; }

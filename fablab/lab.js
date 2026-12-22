@@ -55,7 +55,7 @@
         ${isDemo(ui, li) ? `<a class="btn btn-primary" href="${C.demo.href}">▶ Open the full demo session</a>` : ""}</div>
       ${vis(f, "steps")}
       <div class="fl-sec fl-example fx"><h4>💡 Worked example — ${esc(f.example.title)}</h4>${code(f.example.code)}
-        ${f.example.output ? `<div class="fl-out"><span>Output</span><pre>${esc(f.example.output)}</pre></div>` : ""}
+        ${f.example.output ? `<div class="fl-out"><span>${esc(f.example.outputLabel || "Output")}</span><pre>${esc(f.example.output)}</pre></div>` : ""}
         ${(f.example.images || []).map(([src, cap]) => `<figure class="fl-img"><img src="${src}" alt="${esc(cap)}" ><figcaption>${esc(cap)}</figcaption></figure>`).join("")}
         ${f.example.note ? `<p class="fl-note">${f.example.note}</p>` : ""}</div>
       ${vis(f, "example")}
