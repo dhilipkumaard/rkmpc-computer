@@ -72,6 +72,11 @@ Commit and push — Vercel redeploys automatically.
 ## Local preview
 Open `index.html` directly in a browser, or run `npx serve .` in this folder.
 
+## Fab Lab courses
+Four labs — **AI**, **Cybersecurity**, **IoT** and **Cloud/DevOps** — each with 9 units of 3 lessons (108 lessons in all), at `fablab/{ai,cyber,iot,cloud}.html`.
+Every lesson is a full, diploma-level walkthrough with fundamentals, flowcharts/infographics, an animated reveal, a flip-card glossary, a mini-game, official tool icons + help links, and a worked example. Lesson content lives in `fablab/lessons/<lab>-uN.js` and is rendered by `fablab/lab.js` using the shared toolkit in `fablab/lesson-kit.js`.
+Every runnable worked example was executed and its output checked against the lesson (see the helper scripts used during development); hardware/GUI examples are marked as illustrative. Cyber content stresses authorised, isolated lab use only.
+
 ## Fab Lab tool logos
 `fablab/icons/` holds the official logos shown next to each tool, mapped in `fablab/tool-meta.js` (with website and docs links).
 Logos are trademarks of their owners and are shown only to identify each tool. Sources: [Devicon](https://devicon.dev) (MIT),
