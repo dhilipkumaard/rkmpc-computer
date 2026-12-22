@@ -17,28 +17,56 @@
   const list = (arr, tag = "ol") => arr && arr.length ? `<${tag} class="small steps-ol">${arr.map(s => `<li>${esc(s)}</li>`).join("")}</${tag}>` : "";
   const isDemo = (ui, li) => C.demo && C.demo.unit === ui && C.demo.lesson === li;
 
+  // Official tool logos + links (fablab/tool-meta.js)
+  const TM = window.TOOL_META || {};
+  const logo = (name, cls = "tl") => {
+    const m = TM[name]; if (!m) return "";
+    if (m.icons) return `<span class="${cls}">${m.icons.map(f => `<img src="${F}icons/${f}" alt="" loading="lazy">`).join("")}</span>`;
+    return `<span class="${cls} tl-tile" style="--tc:${m.color}">${esc(m.tile)}</span>`;
+  };
+  const toolLinks = (name) => {
+    const m = TM[name]; if (!m) return "";
+    return `<div class="tg-links">${m.links.map(([l, u], i) => `<a class="tg-link${i === 0 ? " main" : ""}" href="${esc(u)}" target="_blank" rel="noopener">${i === 0 ? "🌐" : "📘"} ${esc(l)} <span aria-hidden="true">↗</span></a>`).join("")}</div>`;
+  };
+
   // Full (detailed) lesson — used when a lesson has a `full` object; HTML in these fields is authored by us.
+  const vis = (f, at) => (f.visuals || []).filter(v => (v.after || "concepts") === at).map(v => `
+      <div class="fl-sec fl-vis fx">${v.title ? `<h4>${v.title}</h4>` : ""}${v.html}${v.caption ? `<p class="fl-cap">${v.caption}</p>` : ""}</div>`).join("");
   const fullHTML = (key, ui, li, l, f) => `
     <div class="fl-full">
-      <div class="fl-sec"><h4>📖 Understand</h4>${f.explain.map(p => `<p>${p}</p>`).join("")}</div>
-      ${f.diagram ? `<div class="fl-sec fl-diagram">${f.diagram}</div>` : ""}
-      ${f.terms ? `<div class="fl-sec"><h4>🔑 Key words</h4><dl class="fl-terms">${f.terms.map(([t, m]) => `<div><dt>${esc(t)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl></div>` : ""}
-      ${f.dataset ? `<div class="fl-sec fl-data"><h4>📁 Dataset for this lesson <span class="muted small">(sample data made for practice)</span></h4><ul>${f.dataset.map(([n, d, h]) => `<li>${h ? `<a href="${h}" download>⬇ ${esc(n)}</a>` : `<b>${esc(n)}</b>`} — ${esc(d)}</li>`).join("")}</ul></div>` : ""}
-      <div class="fl-sec"><h4>🛠️ Step by step</h4>
+      ${f.hero ? `<div class="fl-hero fx" style="--hc:${f.hero.color || "#6d28d9"}">
+        <div class="fh-icon" aria-hidden="true">${f.hero.icon}</div>
+        <div class="fh-body"><p class="fh-tag">${f.hero.tag || "In this lesson"}</p><p class="fh-line">${f.hero.line}</p>
+          <ul class="fh-chips">${f.hero.learn.map((x, i) => `<li style="--d:${i * 70}ms">${x}</li>`).join("")}</ul>
+          <p class="fh-meta"><span>⏱ ${l.min} min</span><span>🎯 ${f.hero.level || "Beginner"}</span>${(f.tools || []).length ? `<span class="fh-tools">${f.tools.map(t => logo(t, "tl tl-sm")).join("")}</span>` : ""}</p></div>
+      </div>` : ""}
+      <div class="fl-sec fx"><h4>📖 Understand</h4>${f.explain.map(p => `<p>${p}</p>`).join("")}</div>
+      ${f.concepts ? `<div class="fl-sec fx"><h4>🧱 Fundamentals</h4><div class="fl-concepts">${f.concepts.map((c, i) => `
+        <div class="fc" style="--cc:${c.color}; --d:${i * 60}ms"><span class="fc-i" aria-hidden="true">${c.icon}</span><b>${c.t}</b><p>${c.d}</p>${c.eg ? `<p class="fc-eg">${c.eg}</p>` : ""}</div>`).join("")}</div></div>` : ""}
+      ${vis(f, "concepts")}
+      ${f.diagram ? `<div class="fl-sec fl-diagram fx">${f.diagram}</div>` : ""}
+      ${(f.facts || []).length ? `<div class="fl-facts fx">${f.facts.map((x, i) => `<div class="fl-fact" style="--fcol:${["#0891b2", "#db2777", "#ca8a04", "#16a34a"][i % 4]}"><b>💡 Did you know?</b> ${x}</div>`).join("")}</div>` : ""}
+      ${f.terms ? `<div class="fl-sec fx"><h4>📒 Glossary <span class="muted small">— tap a card to see the meaning</span></h4><div class="fl-gloss">${f.terms.map(([t, m, ic], i) => `
+        <button type="button" class="gc" aria-pressed="false" style="--gcol:${["#6d28d9", "#0891b2", "#db2777", "#ea580c", "#16a34a", "#2563eb", "#ca8a04"][i % 7]}"><span class="gc-in"><span class="gc-f"><span aria-hidden="true">${ic || "🔤"}</span>${esc(t)}</span><span class="gc-b">${esc(m)}</span></span></button>`).join("")}</div></div>` : ""}
+      ${(f.tools || []).length ? `<div class="fl-sec fx"><h4>🧰 Tools in this lesson</h4><div class="fl-tools">${f.tools.map(t => `<div class="fl-tool">${logo(t)}<div><b>${esc(t)}</b>${toolLinks(t)}</div></div>`).join("")}</div></div>` : ""}
+      ${f.dataset ? `<div class="fl-sec fl-data fx"><h4>📁 Dataset for this lesson <span class="muted small">(sample data made for practice)</span></h4><ul>${f.dataset.map(([n, d, h]) => `<li>${h ? `<a href="${h}" download>⬇ ${esc(n)}</a>` : `<b>${esc(n)}</b>`} — ${esc(d)}</li>`).join("")}</ul></div>` : ""}
+      <div class="fl-sec fx"><h4>🛠️ Step by step</h4>
         <ol class="fl-steps">${f.steps.map(s => `<li><div class="fs-do">${s.do}</div>${s.cmd ? code(s.cmd) : ""}<div class="fs-see"><span>👀 You should see</span>${s.see}</div></li>`).join("")}</ol>
         ${isDemo(ui, li) ? `<a class="btn btn-primary" href="${C.demo.href}">▶ Open the full demo session</a>` : ""}</div>
-      <div class="fl-sec fl-example"><h4>💡 Worked example — ${esc(f.example.title)}</h4>${code(f.example.code)}
+      ${vis(f, "steps")}
+      <div class="fl-sec fl-example fx"><h4>💡 Worked example — ${esc(f.example.title)}</h4>${code(f.example.code)}
         ${f.example.output ? `<div class="fl-out"><span>Output</span><pre>${esc(f.example.output)}</pre></div>` : ""}
         ${(f.example.images || []).map(([src, cap]) => `<figure class="fl-img"><img src="${src}" alt="${esc(cap)}" ><figcaption>${esc(cap)}</figcaption></figure>`).join("")}
         ${f.example.note ? `<p class="fl-note">${f.example.note}</p>` : ""}</div>
-      <div class="fl-sec"><h4>⚠️ Common mistakes and fixes</h4>
+      ${vis(f, "example")}
+      <div class="fl-sec fx"><h4>⚠️ Common mistakes and fixes</h4>
         <div class="fl-mistakes">${f.mistakes.map(([p, s]) => `<div><code>${esc(p)}</code><p>${esc(s)}</p></div>`).join("")}</div></div>
-      <div class="fl-sec fl-practice"><h4>✍️ Practice task</h4><p>${f.practice}</p></div>
-      <div class="fl-sec"><h4>❓ Quick quiz</h4>
+      <div class="fl-sec fl-practice fx"><h4>✍️ Practice task</h4><p>${f.practice}</p></div>
+      <div class="fl-sec fx"><h4>❓ Quick quiz</h4>
         ${f.quiz.map((q, qi) => `<div class="fl-q" data-a="${q.a}"><p><b>Q${qi + 1}.</b> ${esc(q.q)}</p>
           <div class="fl-opts">${q.o.map((o, oi) => `<button type="button" data-i="${oi}">${esc(o)}</button>`).join("")}</div>
           <p class="fl-why" hidden>${esc(q.why)}</p></div>`).join("")}</div>
-      ${f.links ? `<div class="fl-sec"><h4>🔗 Learn more (free)</h4><ul class="fl-links">${f.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join("")}</ul></div>` : ""}
+      ${f.links ? `<div class="fl-sec fx"><h4>🔗 Learn more (free)</h4><ul class="fl-links">${f.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join("")}</ul></div>` : ""}
       <label class="check${done.has(key) ? " on" : ""}"><input type="checkbox" data-key="${key}" ${done.has(key) ? "checked" : ""}> Mark lesson complete</label>
     </div>`;
 
@@ -68,11 +96,13 @@
   const toolHTML = (t, i) => `
     <details class="tool-guide" data-cat="${esc(t.cat)}" data-search="${esc((t.name + " " + t.what + " " + t.cat).toLowerCase())}">
       <summary>
+        ${logo(t.name, "tl tg-logo") || `<span class="tl tg-logo tl-tile" style="--tc:#64748b">${esc(t.name.slice(0, 2))}</span>`}
         <span class="tg-name">${esc(t.name)}</span>
         <span class="tg-what">${esc(t.what)}</span>
         <span class="tg-tags"><span class="tag">${esc(t.cat)}</span>${t.extra ? `<span class="tag extra">Added</span>` : ""}</span>
       </summary>
       <div class="tg-body">
+        ${toolLinks(t.name)}
         <p class="small muted">Licence / cost: <b>${esc(t.lic)}</b></p>
         <div class="tg-steps">
           <div><h5>① Install</h5>${list(t.install && t.install.steps)}${t.install && t.install.cmd ? code(t.install.cmd) : ""}</div>
@@ -222,6 +252,8 @@
       const w = box.querySelector(".fl-why"); w.hidden = false;
       w.textContent = (+opt.dataset.i === ans ? "✅ Correct. " : "❌ Not quite. ") + w.textContent.replace(/^(✅ Correct\. |❌ Not quite\. )/, "");
     }
+    const g = e.target.closest(".gc");
+    if (g) { const on = g.getAttribute("aria-pressed") !== "true"; g.setAttribute("aria-pressed", String(on)); }
     const b = e.target.closest(".copy");
     if (b) {
       const txt = b.nextElementSibling.innerText;
@@ -247,7 +279,21 @@
     root.querySelectorAll(".problem").forEach(p => (p.style.display = b.dataset.l === "all" || p.dataset.level === b.dataset.l ? "" : "none"));
   });
 
+  // ── Interactive widgets (data-widget="name" → window.FL_WIDGETS[name](el)) ──
+  root.querySelectorAll("[data-widget]").forEach(el => {
+    const w = (window.FL_WIDGETS || {})[el.dataset.widget];
+    if (w && !el.dataset.ready) { el.dataset.ready = "1"; try { w(el); } catch (err) { console.error(err); } }
+  });
+
+  // ── Reveal-on-scroll animation for lesson blocks ──
+  const fx = root.querySelectorAll(".fx");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((ents) => ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    fx.forEach(el => io.observe(el));
+  } else fx.forEach(el => el.classList.add("in"));
+
   window.addEventListener("beforeprint", () => {
+    fx.forEach(el => el.classList.add("in"));
     root.querySelectorAll(".tabsec").forEach(s => (s.hidden = false));
     root.querySelectorAll("details").forEach(d => (d.open = true));
     root.querySelectorAll(".answer, .fl-why").forEach(a => (a.hidden = false));

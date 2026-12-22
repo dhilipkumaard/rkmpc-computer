@@ -71,3 +71,8 @@ Commit and push — Vercel redeploys automatically.
 
 ## Local preview
 Open `index.html` directly in a browser, or run `npx serve .` in this folder.
+
+## Fab Lab tool logos
+`fablab/icons/` holds the official logos shown next to each tool, mapped in `fablab/tool-meta.js` (with website and docs links).
+Logos are trademarks of their owners and are shown only to identify each tool. Sources: [Devicon](https://devicon.dev) (MIT),
+[Simple Icons](https://simpleicons.org) (CC0) and the projects' own repositories. Tools without a published logo show a coloured letter tile.
