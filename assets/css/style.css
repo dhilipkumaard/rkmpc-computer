@@ -995,3 +995,8 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .lk-scene .bx span { position: absolute; top: -1.45em; left: -3px; background: #16a34a; color: #fff; font-size: .7rem; font-weight: 700; padding: 1px 5px; border-radius: 4px 4px 4px 0; white-space: nowrap; }
 .lk-scene .bx.off { opacity: .18; border-style: dashed; border-color: #64748b; }
 .lk-scene .bx.off span { background: #64748b; }
+
+/* ── Cyber visuals ── */
+.lk-netmap { width: 100%; max-width: 620px; display: block; margin: 0 auto; }
+.lk-netmap .ln { stroke: #0891b2; stroke-width: 3; fill: none; stroke-dasharray: 7 5; }
+.fx.in .lk-netmap .ln { animation: fl-dashmove 1.2s linear infinite; }
