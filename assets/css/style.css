@@ -1047,3 +1047,15 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .lk-sqli mark { background: color-mix(in srgb, var(--nc, #fde047) 25%, #fff); padding: 0 2px; border-radius: 3px; }
 .lk-sqli span { font-weight: 700; color: var(--nc); }
 .lk-layers div, .lk-layers span { min-width: 0; overflow-wrap: anywhere; }
+
+/* Cyber U7 visuals */
+.lk-pwbars { display: grid; gap: 10px; }
+.lk-pwbars > div { display: grid; gap: 4px; }
+.lk-pwbars b { font-size: .9rem; }
+.lk-pwbars .bar { height: 14px; border-radius: 7px; background: var(--nc); width: var(--w); min-width: 24px; transition: width .6s ease; }
+.lk-pwbars em { font-size: .82rem; color: #475569; font-style: normal; }
+.lk-finding { border: 2px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+.lk-finding .hd { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; background: #fef2f2; padding: 10px 14px; border-bottom: 2px solid #fecaca; }
+.lk-finding .hd b { color: #b91c1c; } .lk-finding .hd span { background: #dc2626; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.lk-finding dl { margin: 0; padding: 10px 14px; display: grid; grid-template-columns: minmax(90px, auto) 1fr; gap: 6px 12px; }
+.lk-finding dt { font-weight: 700; color: #334155; font-size: .85rem; } .lk-finding dd { margin: 0; font-size: .9rem; min-width: 0; overflow-wrap: anywhere; }
