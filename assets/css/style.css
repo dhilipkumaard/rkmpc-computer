@@ -1000,3 +1000,19 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .lk-netmap { width: 100%; max-width: 620px; display: block; margin: 0 auto; }
 .lk-netmap .ln { stroke: #0891b2; stroke-width: 3; fill: none; stroke-dasharray: 7 5; }
 .fx.in .lk-netmap .ln { animation: fl-dashmove 1.2s linear infinite; }
+.lk-flats { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+.lk-flats div { border-radius: 10px; padding: 8px; text-align: center; background: color-mix(in srgb, var(--nc) 10%, #fff); border: 2px solid var(--nc); }
+.lk-flats b { display: block; font-family: var(--mono); font-size: 1.2rem; color: var(--nc); }
+.lk-flats span { display: block; font-weight: 700; font-size: .85rem; } .lk-flats small { color: var(--ink-3); font-size: .72rem; }
+.fx.in .lk-flats div { animation: fl-pop .4s both; animation-delay: calc(var(--i) * 60ms); }
+.lk-3s { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.lk-3s div { border-radius: 14px; padding: 12px; text-align: center; border: 2px solid var(--nc); background: color-mix(in srgb, var(--nc) 8%, #fff); }
+.lk-3s span { font-size: 1.8rem; } .lk-3s b { display: block; color: var(--nc); } .lk-3s p { margin: 4px 0 0; font-size: .85rem; }
+.fx.in .lk-3s div { animation: fl-rise .5s both; animation-delay: calc(var(--i) * 120ms); }
+.lk-cidr { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6px; margin-bottom: 12px; font-family: var(--mono); }
+.lk-cidr div { border-radius: 10px; padding: 10px; text-align: center; background: #dbeafe; border: 2px solid #2563eb; }
+.lk-cidr div + div { background: #ffedd5; border-color: #ea580c; }
+.lk-cidr b { display: block; font-size: 1.4rem; } .lk-cidr span { font-family: var(--sans, inherit); font-size: .8rem; }
+.lk-hs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.lk-hs div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; }
+.lk-hs p { margin: 6px 0 0; font-size: .88rem; line-height: 1.8; }
