@@ -963,3 +963,5 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 @media (max-width: 560px) { .lk-pb label { grid-template-columns: 1fr; gap: 2px; } }
 .lk-pp pre { margin: 0; background: #111827; color: #e5e7eb; border-radius: 0 0 10px 10px; padding: 10px 12px; font-size: .82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .lk-pp .small { margin-top: 8px; }
+.lk-wer p { margin: 4px 0; font-size: .95rem; }
+.lk-wer s { color: #dc2626; } .lk-wer u { color: #ea580c; text-decoration-thickness: 2px; }
