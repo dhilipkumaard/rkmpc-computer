@@ -976,3 +976,22 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .lk-chunks div { font-size: .84rem; line-height: 1.5; border-left: 5px solid var(--nc); background: color-mix(in srgb, var(--nc) 8%, #fff); border-radius: 0 8px 8px 0; padding: 6px 10px; overflow-wrap: anywhere; }
 .lk-chunks b { color: var(--nc); font-family: var(--mono); font-size: .78rem; }
 .lk-chunks mark { background: #fde68a; border-radius: 3px; }
+
+/* ── AI Unit 8 visuals ── */
+.lk-4q { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.lk-4q div { border-radius: 14px; padding: 14px; background: color-mix(in srgb, var(--nc) 9%, #fff); border: 2px solid var(--nc); text-align: center; }
+.lk-4q span { font-size: 2rem; display: block; }
+.lk-4q b { color: var(--nc); font-size: 1.05rem; }
+.lk-4q p { margin: 6px 0 0; font-size: .86rem; color: var(--ink-2); }
+.fx.in .lk-4q div { animation: fl-rise .5s both; animation-delay: calc(var(--i) * 120ms); }
+
+/* ── AI Unit 9 visuals ── */
+.lk-pxw { display: grid; grid-template-columns: 70px 70px 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+.lk-sw { height: 70px; border-radius: 12px; border: 2px solid #e2e8f0; }
+@media (max-width: 520px) { .lk-pxw { grid-template-columns: 1fr 1fr; } .lk-pxw .lk-nrows { grid-column: 1 / -1; } }
+.lk-scene { position: relative; aspect-ratio: 16 / 7; border-radius: 12px; margin: 8px 0; overflow: hidden;
+  background: linear-gradient(#bae6fd 0 45%, #94a3b8 45% 100%); }
+.lk-scene .bx { position: absolute; border: 3px solid #16a34a; border-radius: 4px; transition: opacity .3s, border-color .3s; }
+.lk-scene .bx span { position: absolute; top: -1.45em; left: -3px; background: #16a34a; color: #fff; font-size: .7rem; font-weight: 700; padding: 1px 5px; border-radius: 4px 4px 4px 0; white-space: nowrap; }
+.lk-scene .bx.off { opacity: .18; border-style: dashed; border-color: #64748b; }
+.lk-scene .bx.off span { background: #64748b; }
