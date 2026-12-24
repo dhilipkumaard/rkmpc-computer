@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notice Board · Computer Department · RKM Polytechnic College</title>
+  <meta name="description" content="Department of Computer Engineering notice board — exam notices, circulars, events, placement and timetable updates.">
+  <link rel="icon" href="../assets/img/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="notices" data-root="../">
+  <section class="hero hero-sm">
+    <div class="wrap">
+      <span class="eyebrow">Department of Computer Engineering</span>
+      <h1>Notice Board</h1>
+      <p class="lead">Exam notices, circulars, events, placement updates and timetables — newest first.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap" id="nb">
+      <div class="act-tools">
+        <input type="search" id="nb-q" placeholder="🔍 Search notices…" aria-label="Search notices">
+      </div>
+      <div class="chips" id="nb-cats" role="group" aria-label="Filter by type"></div>
+      <div id="nb-list" class="notice-list"><p class="muted">Loading notices…</p></div>
+      <div id="nb-past-wrap" hidden>
+        <h2 class="nb-past-head">Past notices</h2>
+        <div id="nb-past" class="notice-list nb-past"></div>
+      </div>
+    </div>
+  </section>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/facts.js"></script>
+  <script src="notices.js"></script>
+</body>
+</html>

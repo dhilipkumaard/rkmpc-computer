@@ -57,3 +57,66 @@ window.NEWS = [
   { date: "2026-12-11", title: "Pre-placement talk held — Finstein Advizory Services LLP (SOC & NOC Analyst)", link: "placements/drives.html" },
   { date: "2026-12-15", title: "Company placements for the 2027 batch begin in the first week of January 2027", link: "placements/" }
 ];
+
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  NOTICE BOARD — department notices / circulars.
+ *  To post a notice: copy one block below, edit it, put it at the TOP
+ *  (newest first), then commit & push — Vercel redeploys automatically.
+ *
+ *  Fields:
+ *    date     : ISO date it was posted, "YYYY-MM-DD"              (required)
+ *    title    : the headline                                      (required)
+ *    category : one of the names in NOTICE_CATS below             (required)
+ *    body     : (optional) a few lines of detail — plain text, line breaks kept
+ *    link     : (optional) a path/URL, e.g. "placements/file.pdf" or "https://…"
+ *    linkText : (optional) label for the link button (default "Open")
+ *    pinned   : (optional) true keeps it at the very top as "Important"
+ *    until    : (optional) ISO date the notice stays relevant until; after this
+ *               it is dimmed and moved to "Past notices"
+ *    audience : (optional) e.g. "III Year DCE", "All students", "Staff"
+ * ─────────────────────────────────────────────────────────────
+ */
+window.NOTICE_CATS = [
+  { name: "Exam",        icon: "📝" },
+  { name: "Circular",    icon: "📋" },
+  { name: "Event",       icon: "🎉" },
+  { name: "Placement",   icon: "💼" },
+  { name: "Timetable",   icon: "🗓️" },
+  { name: "Holiday",     icon: "🏖️" },
+  { name: "Fees",        icon: "💳" },
+  { name: "Scholarship", icon: "🎓" },
+  { name: "General",     icon: "📌" }
+];
+
+window.NOTICES = [
+  {
+    date: "2026-12-22",
+    title: "Fab Lab (CDIET) sessions continue — Mon & Wed forenoon",
+    category: "Event",
+    body: "The four Fab Lab tracks (AI, Cybersecurity, IoT, Cloud/DevOps) run on Monday and Wednesday forenoons. Come prepared with your laptop. Online lessons and tool guides are on the Fab Lab menu.",
+    link: "fablab/",
+    linkText: "Open Fab Lab",
+    audience: "III Year DCE",
+    until: "2027-03-31"
+  },
+  {
+    date: "2026-12-16",
+    title: "Interview Q&A PDF (Networking + Cybersecurity, 198 questions) released",
+    category: "Placement",
+    body: "A new preparation PDF with 198 questions and simple answers is available to download from the Placements section.",
+    link: "placements/Interview_QA_Networking_Cybersecurity.pdf",
+    linkText: "Download PDF",
+    audience: "III Year DCE"
+  },
+  {
+    date: "2026-12-15",
+    title: "Placement season 2027 begins in the first week of January",
+    category: "Placement",
+    body: "Company placement drives for the 2027 batch start in the first week of January 2027. Finstein Advizory Services LLP (SOC & NOC Analyst) is the first company of the season; the drive date will be announced here.",
+    link: "placements/",
+    linkText: "Go to Placements",
+    pinned: true,
+    audience: "III Year DCE"
+  }
+];
