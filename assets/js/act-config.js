@@ -8,8 +8,8 @@
  * ─────────────────────────────────────────────────────────────
  */
 window.ACT_CONFIG = {
-  url: "",       // e.g. "https://abcdxyz.supabase.co"
-  anonKey: "",   // the Publishable key "sb_publishable_…" (an older "anon" key also works)
+  url: "https://hyztrmwxdacgpgiuylsg.supabase.co",   // Supabase Project URL (base, no /rest/v1)
+  anonKey: "sb_publishable_fnJNioyupRYXLTKQlcnbsA_Jc3y_-nr",   // Publishable key — safe to be public
 
   // Activity types — add or rename freely (existing entries keep their old name)
   categories: [
