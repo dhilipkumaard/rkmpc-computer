@@ -65,6 +65,7 @@
         <a href="${root || "./"}"${cur("home")}>Home</a>
         <a href="${root}about/"${cur("about")}>About us <span class="soon-badge">Soon</span></a>
         <a href="${root}notices/"${cur("notices")}>Notice Board</a>
+        <a href="${root}explore/"${cur("explore")}>Explore</a>
         <a href="${root}activities/"${cur("activities")}>Activities</a>
         <div class="dd${section === "placements" ? " active" : ""}">
           <a href="${root}placements/" class="dd-top"${section === "placements" ? ' aria-current="page"' : ""}>Placements <span aria-hidden="true">▾</span></a>
